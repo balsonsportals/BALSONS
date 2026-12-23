@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660">
+  <rect width="1200" height="660" rx="18" fill="#eef4f6"/>
+  <rect x="24" y="24" width="1152" height="612" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="24" y="24" width="1152" height="68" rx="14" fill="#003B47"/>
+  <rect x="24" y="64" width="1152" height="28" fill="#003B47"/>
+  <text x="54" y="62" font-family="Arial,sans-serif" font-size="24" font-weight="800" fill="#ffffff">Chapter 2 · Admin Command Center & 4-Seat User Manager</text>
+  <text x="54" y="83" font-family="Arial,sans-serif" font-size="13" fill="#b8ecf4">admin.html · Live KPIs · 360° Dossier · Expiry Radar · Fresh Vault IDs</text>
+  <rect x="1030" y="42" width="124" height="32" rx="16" fill="#0396AF"/>
+  <text x="1092" y="63" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">BALSONS v2027</text>
+  
+    <rect x="54" y="120" width="250" height="100" rx="10" fill="#f8fcfd" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="54" y="120" width="6" height="100" rx="3" fill="#0396AF"/>
+  <text x="74" y="152" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#003B47">Employees (HR)</text>
+  <text x="74" y="178" font-family="Arial,sans-serif" font-size="13" fill="#475569">Live count (0 when empty)</text>
+    <rect x="324" y="120" width="250" height="100" rx="10" fill="#f8fcfd" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="324" y="120" width="6" height="100" rx="3" fill="#d97706"/>
+  <text x="344" y="152" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#003B47">Open Challans (Gate)</text>
+  <text x="344" y="178" font-family="Arial,sans-serif" font-size="13" fill="#475569">Returnable Challan v4</text>
+    <rect x="594" y="120" width="250" height="100" rx="10" fill="#f8fcfd" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="594" y="120" width="6" height="100" rx="3" fill="#16a34a"/>
+  <text x="614" y="152" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#003B47">Store Stock (SKUs)</text>
+  <text x="614" y="178" font-family="Arial,sans-serif" font-size="13" fill="#475569">261 SKUs · TBD flagged</text>
+    <rect x="864" y="120" width="282" height="100" rx="10" fill="#f8fcfd" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="864" y="120" width="6" height="100" rx="3" fill="#b91c1c"/>
+  <text x="884" y="152" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#003B47">Expiry Radar Alerts</text>
+  <text x="884" y="178" font-family="Arial,sans-serif" font-size="13" fill="#475569">Expired / <=7d / <=15d / <=30d</text>
+    <rect x="54" y="246" width="540" height="170" rx="12" fill="#f8fcfd" stroke="#cbd5e1"/>
+    <text x="76" y="280" font-family="Arial,sans-serif" font-size="18" font-weight="800" fill="#003B47">360° Instant Search &amp; Printable Dossier</text>
+    <rect x="76" y="298" width="490" height="40" rx="8" fill="#ffffff" stroke="#0396AF"/>
+    <text x="92" y="324" font-family="monospace" font-size="14" fill="#64748b">Search BHLS-OR-M-001 · LR-001 · BHLS-CHL-26-27-0001…</text>
+    <rect x="76" y="352" width="140" height="36" rx="8" fill="#003B47"/><text x="146" y="375" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Open Drawer</text>
+    <rect x="228" y="352" width="140" height="36" rx="8" fill="#0396AF"/><text x="298" y="375" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Print PDF</text>
+    <rect x="614" y="246" width="532" height="170" rx="12" fill="#f8fcfd" stroke="#cbd5e1"/>
+    <text x="636" y="280" font-family="Arial,sans-serif" font-size="18" font-weight="800" fill="#003B47">4 Single-Seat Accounts (6-Digit PIN)</text>
+    <rect x="636" y="302" width="112" height="86" rx="8" fill="#ECFAFC" stroke="#0396AF"/><text x="692" y="336" font-family="Arial,sans-serif" font-size="14" font-weight="800" fill="#003B47" text-anchor="middle">ADMIN</text><text x="692" y="362" font-family="monospace" font-size="11" fill="#16a34a" text-anchor="middle">1 SEAT · ACTIVE</text><rect x="760" y="302" width="112" height="86" rx="8" fill="#ECFAFC" stroke="#0396AF"/><text x="816" y="336" font-family="Arial,sans-serif" font-size="14" font-weight="800" fill="#003B47" text-anchor="middle">HR</text><text x="816" y="362" font-family="monospace" font-size="11" fill="#16a34a" text-anchor="middle">1 SEAT · ACTIVE</text><rect x="884" y="302" width="112" height="86" rx="8" fill="#ECFAFC" stroke="#0396AF"/><text x="940" y="336" font-family="Arial,sans-serif" font-size="14" font-weight="800" fill="#003B47" text-anchor="middle">GATE</text><text x="940" y="362" font-family="monospace" font-size="11" fill="#16a34a" text-anchor="middle">1 SEAT · ACTIVE</text><rect x="1008" y="302" width="112" height="86" rx="8" fill="#ECFAFC" stroke="#0396AF"/><text x="1064" y="336" font-family="Arial,sans-serif" font-size="14" font-weight="800" fill="#003B47" text-anchor="middle">STORE</text><text x="1064" y="362" font-family="monospace" font-size="11" fill="#16a34a" text-anchor="middle">1 SEAT · ACTIVE</text>
+    <rect x="54" y="440" width="1092" height="162" rx="12" fill="#f8fcfd" stroke="#cbd5e1"/>
+    <text x="76" y="476" font-family="Arial,sans-serif" font-size="18" font-weight="800" fill="#003B47">Fresh Drive Vaults · Endpoints · Tamper-Evident Audit Chain</text>
+    <rect x="76" y="498" width="230" height="44" rx="8" fill="#0396AF"/><text x="191" y="525" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Setup 4 Fresh Vaults</text>
+    <rect x="322" y="498" width="230" height="44" rx="8" fill="#003B47"/><text x="437" y="525" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Connect / Init Admin</text>
+    <rect x="568" y="498" width="230" height="44" rx="8" fill="#16a34a"/><text x="683" y="525" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Verify Audit Chain</text>
+    <rect x="814" y="498" width="310" height="44" rx="8" fill="#d97706"/><text x="969" y="525" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Backup JSON (Secrets Omitted)</text>
+    <text x="76" y="576" font-family="monospace" font-size="12" fill="#334155">admin-db: VAULT_HR_ID · hr-db: HR_VAULT_FOLDER_ID  |  gate-db: GATE_VAULT_FOLDER_ID  |  store-db: STORE_VAULT_FOLDER_ID</text>
+    
+  <g transform="translate(1000,128)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+  </g><g transform="translate(570,260)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+  </g><g transform="translate(1126,260)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+  </g><g transform="translate(191,498)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">4</text>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660">
+  <rect width="1200" height="660" rx="18" fill="#eef4f6"/>
+  <rect x="24" y="24" width="1152" height="612" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="24" y="24" width="1152" height="68" rx="14" fill="#003B47"/>
+  <rect x="24" y="64" width="1152" height="28" fill="#003B47"/>
+  <text x="54" y="62" font-family="Arial,sans-serif" font-size="24" font-weight="800" fill="#ffffff">Chapter 8 · Quick Troubleshooting & Field Support</text>
+  <text x="54" y="83" font-family="Arial,sans-serif" font-size="13" fill="#b8ecf4">Offline Recovery · Camera Fix · Forgotten 6-Digit PIN · Exact Print Scale</text>
+  <rect x="1030" y="42" width="124" height="32" rx="16" fill="#0396AF"/>
+  <text x="1092" y="63" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">BALSONS v2027</text>
+  
+    <rect x="64" y="134" width="520" height="200" rx="10" fill="#f8fcfd" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="64" y="134" width="6" height="200" rx="3" fill="#0396AF"/>
+  <text x="84" y="166" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#003B47">1. Camera Blocked for QR / Photos</text>
+  <text x="84" y="192" font-family="Arial,sans-serif" font-size="13" fill="#475569">Chrome address bar lock icon -> Site settings -> Camera -> Allow. Or use "Scan Photo" file picker as fallback.</text>
+    <rect x="616" y="134" width="520" height="200" rx="10" fill="#f8fcfd" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="616" y="134" width="6" height="200" rx="3" fill="#16a34a"/>
+  <text x="636" y="166" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#003B47">2. No Internet / Queue Building Up</text>
+  <text x="636" y="192" font-family="Arial,sans-serif" font-size="13" fill="#475569">Green dot = Online, Red = Offline. Keep working! Tapping "Queue: X" or reconnecting flushes all queued writes FIFO.</text>
+    <rect x="64" y="366" width="520" height="200" rx="10" fill="#f8fcfd" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="64" y="366" width="6" height="200" rx="3" fill="#b91c1c"/>
+  <text x="84" y="398" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#003B47">3. Forgotten 6-Digit PIN / Lockout</text>
+  <text x="84" y="424" font-family="Arial,sans-serif" font-size="13" fill="#475569">5 wrong tries lock for 30s. Contact Admin to reset the department seat PIN inside Admin -> Users & Security.</text>
+    <rect x="616" y="366" width="520" height="200" rx="10" fill="#f8fcfd" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="616" y="366" width="6" height="200" rx="3" fill="#d97706"/>
+  <text x="636" y="398" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#003B47">4. Printing ID Cards / Challan v4 / RFQ</text>
+  <text x="636" y="424" font-family="Arial,sans-serif" font-size="13" fill="#475569">Use Chrome/Edge Print -> Scale: 100% (Default) -> Margins: Minimum -> Uncheck Headers & Footers -> Enable Background Graphics.</text>
+    
+  <g transform="translate(84,154)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+  </g><g transform="translate(636,154)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+  </g><g transform="translate(84,386)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+  </g><g transform="translate(636,386)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">4</text>
+  </g>
+</svg>

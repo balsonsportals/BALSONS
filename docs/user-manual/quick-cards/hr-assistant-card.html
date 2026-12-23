@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BALSONS v2027 — HR Assistant Pocket Card (EN / हिन्दी)</title>
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; background: #f1f5f9; padding: 16px; }
+    .card { max-width: 720px; margin: 0 auto; background: #fff; border: 3px solid #003B47; border-radius: 12px; overflow: hidden; }
+    .hd { background: #003B47; color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .hd img { height: 34px; background: #fff; border-radius: 4px; padding: 2px; }
+    .bd { padding: 16px 18px; display: grid; gap: 10px; }
+    .row { border: 1.5px solid #cbd5e1; border-left: 6px solid #0396AF; border-radius: 8px; padding: 10px 12px; }
+    .row.warn { border-left-color: #b91c1c; background: #fef2f2; }
+    .en { font-weight: 800; font-size: 13.5px; color: #003B47; }
+    .hi { font-size: 13px; color: #334155; margin-top: 3px; }
+    .ft { background: #ECFAFC; padding: 10px 18px; font-size: 11.5px; display: flex; justify-content: space-between; border-top: 1px solid #cbd5e1; }
+    @media print { body { background: #fff; padding: 0; } .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="hd">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="../../../assets/logo.png" alt="BALSONS" />
+        <div>
+          <div style="font-size:17px;font-weight:900;">HR ASSISTANT — POCKET GUIDE</div>
+          <div style="font-size:13px;color:#b8ecf4;">एचआर सहायक — त्वरित मार्गदर्शिका (BALSONS v2027)</div>
+        </div>
+      </div>
+      <button class="no-print" onclick="window.print()" style="background:#0396AF;color:#fff;border:0;padding:8px 12px;border-radius:6px;font-weight:700;cursor:pointer;">Print / PDF</button>
+    </div>
+    <div class="bd">
+      <div class="row">
+        <div class="en">1. Share Public Registration Link (No PIN Needed)</div>
+        <div class="hi">नए कर्मचारियों को hr-register.html लिंक भेजें — इसमें 10 भाषाएं, फोटो और हस्ताक्षर सुविधा है।</div>
+      </div>
+      <div class="row">
+        <div class="en">2. Approve Registrations → Assign Category</div>
+        <div class="hi">Inbox में आवेदन जांचें और सही श्रेणी चुनें: Monthly Basis (M), Daily Wages (D), या Contract Employee (C)।</div>
+      </div>
+      <div class="row">
+        <div class="en">3. 6-Slot Document Vault</div>
+        <div class="hi">Aadhaar, PAN, Bank, Certificate, Police, और Medical दस्तावेज़ प्रत्येक कर्मचारी के Vault में अपलोड करें।</div>
+      </div>
+      <div class="row">
+        <div class="en">4. 3 Payroll Sub-Tabs + D1–D31 Cash Advances</div>
+        <div class="hi">Monthly (EPF/ESI/PT ₹200), Daily (D1–D31 एडवांस), और Contract Employee का अलग टैब भरें।</div>
+      </div>
+      <div class="row">
+        <div class="en">5. Lock Payroll Month (6-Digit PIN) &amp; Export NEFT</div>
+        <div class="hi">महीना अंतिम होने पर 6-अंकीय PIN से Lock करें, फिर बैंक भुगतान के लिए NEFT CSV डाउनलोड करें।</div>
+      </div>
+      <div class="row warn">
+        <div class="en">6. Check HOLD_EXIT Before Releasing Worker</div>
+        <div class="hi">यदि किसी कर्मचारी पर लाल HOLD_EXIT दिखे तो पहले स्टोर से टूल वापस करवाएं।</div>
+      </div>
+      <div class="row">
+        <div class="en">7. Publish Sanitized Roster → Main Gate</div>
+        <div class="hi">नए या बदले हुए कर्मचारी जोड़ने के बाद "Publish → Gate" दबाएं (सैलरी/आधार गोपनीय रहते हैं)।</div>
+      </div>
+    </div>
+    <div class="ft">
+      <span><strong>ID Cards:</strong> Print 62×96mm at 100% scale</span>
+      <span>BHLS &bull; JTRWF Project &bull; Laminated Pocket Card 3/3</span>
+    </div>
+  </div>
+</body>
+</html>

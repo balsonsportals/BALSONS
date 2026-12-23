@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#003B47" />
+  <title>BALSONS v2027 — Admin Executive Command Center</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <script src="./js/core/pwa.js"></script>
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/app.css" />
+  <link rel="stylesheet" href="./css/print.css" />
+  <style>
+    .gsearch-wrap { position: relative; margin-left: auto; min-width: 240px; flex: 0 1 320px; }
+    .gsearch-wrap input { padding: 6px 10px; font-size: 12px; border-radius: var(--r-pill); border-color: rgba(255,255,255,0.28); }
+    .gsearch-res {
+      position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 70;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md);
+      box-shadow: var(--sh-md); max-height: 320px; overflow-y: auto; padding: 4px;
+    }
+    @media (max-width: 680px) {
+      .gsearch-wrap { min-width: 100%; order: 10; }
+      .bottom-nav { display: block; }
+      .app-shell { padding-bottom: calc(var(--bnav-h) + 18px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./admin.html">
+          <img src="./assets/logo.png" alt="BALSONS Heavy Lift &amp; Shift" />
+          <div class="brand-text">
+            <h1>Admin Command Center</h1>
+            <p>JTRWF Project &bull; Version 2027 &bull; Single Source of Truth</p>
+          </div>
+        </a>
+        <div class="topbar-meta">
+          <span class="badge b-teal" id="hdr-user">admin</span>
+          <span class="badge b-gray mono" id="hdr-idle">Auto-lock 15:00</span>
+          <button type="button" class="btn btn-sm" id="btn-refresh">Refresh</button>
+          <button type="button" class="btn btn-sm btn-danger" id="btn-lock">Lock</button>
+        </div>
+      </div>
+
+      <nav class="nav-bar" aria-label="Admin navigation">
+        <div class="nav-inner">
+          <button type="button" class="nav-tab active" data-adm-panel="p-admin-dash">Command</button>
+          <button type="button" class="nav-tab" data-adm-panel="p-admin-dossier">360° Dossier</button>
+          <div class="nav-dd">
+            <button type="button" class="nav-tab">Portals ▾</button>
+            <div class="nav-dd-menu">
+              <a class="nav-dd-item" href="./hr.html"><span>HR Manager Portal</span><span class="badge b-teal">LIVE</span></a>
+              <a class="nav-dd-item" href="./gate.html"><span>Main Gate Portal</span><span class="badge b-teal">LIVE</span></a>
+              <a class="nav-dd-item" href="./store.html"><span>Store Portal v2027</span><span class="badge b-teal">LIVE</span></a>
+              <a class="nav-dd-item" href="./hr-register.html" target="_blank" rel="noopener noreferrer"><span>Public Self-Registration</span></a>
+            </div>
+          </div>
+          <div class="nav-dd">
+            <button type="button" class="nav-tab">Users &amp; Security ▾</button>
+            <div class="nav-dd-menu">
+              <button type="button" class="nav-dd-item" data-adm-panel="p-admin-users">4-Seat Users, PINs &amp; DBs</button>
+              <button type="button" class="nav-dd-item" data-adm-panel="p-vault">Document Vault Registry</button>
+            </div>
+          </div>
+          <div class="gsearch-wrap" id="gsearch-wrap">
+            <input type="search" id="adm-gsearch" placeholder="Instant 360° search (Emp, Tool, Challan)…" aria-label="Global 360 search" />
+            <div class="gsearch-res hidden" id="adm-gsearch-res"></div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- PANEL 1: COMMAND DASHBOARD -->
+      <section class="adm-panel" id="p-admin-dash" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="grid-4">
+          <div class="kpi ok"><div class="lbl">Workforce (Live HR)</div><div class="val" id="kpi-emp">0</div><div class="sub">Monthly · Daily · Contract</div></div>
+          <div class="kpi"><div class="lbl">Open Returnable Challans</div><div class="val" id="kpi-chl">0</div><div class="sub">Live Main Gate count</div></div>
+          <div class="kpi"><div class="lbl">Store Total Stock Qty</div><div class="val" id="kpi-store">0</div><div class="sub">Honest live sum (0 allowed)</div></div>
+          <div class="kpi bad"><div class="lbl">Expiry Radar Alerts</div><div class="val" id="kpi-alerts">0</div><div class="sub" id="kpi-alerts-sub">0 expired</div></div>
+        </div>
+
+        <div class="card">
+          <h2>Department Portals (1 Seat Each)</h2>
+          <div class="grid-3">
+            <div class="callout" style="display:flex;flex-direction:column;gap:8px;">
+              <strong>HR Manager Portal</strong>
+              <span style="font-size:11.5px;">Monthly, Daily &amp; Contract tabs, 6-slot Doc Vault, Payroll lock.</span>
+              <div style="font-size:11.5px;">Records loaded: <strong class="mono" id="lc-hr">0</strong></div>
+              <div class="btn-row">
+                <a class="btn btn-primary btn-sm" href="./hr.html">Open HR Portal</a>
+                <a class="btn btn-sm hidden" id="vlnk-hr" target="_blank" rel="noopener noreferrer">HR Vault</a>
+              </div>
+            </div>
+            <div class="callout" style="display:flex;flex-direction:column;gap:8px;">
+              <strong>Main Gate Portal</strong>
+              <span style="font-size:11.5px;">Weighbridge In/Out, Visitors, Vehicles, Locked Challan v4.</span>
+              <div style="font-size:11.5px;">Open Challans: <strong class="mono" id="lc-gate">0</strong></div>
+              <div class="btn-row">
+                <a class="btn btn-primary btn-sm" href="./gate.html">Open Gate Portal</a>
+                <a class="btn btn-sm hidden" id="vlnk-gate" target="_blank" rel="noopener noreferrer">Gate Vault</a>
+              </div>
+            </div>
+            <div class="callout" style="display:flex;flex-direction:column;gap:8px;">
+              <strong>Store Portal v2027</strong>
+              <span style="font-size:11.5px;">Editable 261+ SKUs, Crew Kits, Loans, TPI, 3-Vendor RFQ.</span>
+              <div style="font-size:11.5px;">Catalog: <strong class="mono" id="lc-store">0 SKUs</strong></div>
+              <div class="btn-row">
+                <a class="btn btn-primary btn-sm" href="./store.html">Open Store Portal</a>
+                <a class="btn btn-sm hidden" id="vlnk-store" target="_blank" rel="noopener noreferrer">Store Vault</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Database Isolation &amp; Connection Matrix</h2>
+          <div class="grid-4" id="adm-db-matrix"></div>
+        </div>
+
+        <div class="card">
+          <h2>Unified 30 / 15 / 7-Day Expiry Radar (HR · Gate · Store)</h2>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Module</th><th>Ref</th><th>Item</th><th>Due Date</th><th>Status</th></tr></thead>
+              <tbody id="adm-radar-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Recent Audit Events (Tagged by Username)</h2>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Time (UTC)</th><th>Username</th><th>Action</th><th>Detail</th></tr></thead>
+              <tbody id="adm-audit-preview"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: 360° UNIFIED DOSSIER -->
+      <section class="adm-panel hidden" id="p-admin-dossier" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <h2 style="margin:0;">Itemised 360° Dossier</h2>
+              <div style="font-size:11.5px;color:var(--text-muted);">Live index across HR, Main Gate, Store &amp; fresh Drive Vaults.</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="dos-btn-refresh">Refresh Index</button>
+              <button type="button" class="btn btn-dark btn-sm" id="dos-btn-csv">Export CSV</button>
+            </div>
+          </div>
+          <div class="btn-row" id="dos-chips"></div>
+          <div class="grid-2">
+            <input type="search" id="dos-search" placeholder="Filter by Emp ID, Name, Tool Code, Challan, Vehicle…" />
+            <select id="dos-status">
+              <option value="all">All Status</option>
+              <option value="action">Action Needed / Expired / Hold</option>
+              <option value="warn">Warnings + Holds</option>
+              <option value="ok">Healthy / Active / Linked</option>
+            </select>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Type</th><th>ID / Ref</th><th>Title / Detail</th><th>Status</th><th>Flags</th><th>Open</th></tr></thead>
+              <tbody id="dos-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: 4-SEAT USER ACCOUNTS, PINs, ENDPOINTS & AUDIT -->
+      <section class="adm-panel hidden" id="p-admin-users" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card">
+          <h2>4-Seat User Accounts (Username + 6-Digit PIN)</h2>
+          <p style="margin:0 0 12px;font-size:12px;color:var(--text-muted);">Strictly 1 account per department. All PINs must be <strong>6 digits</strong> and are stored as salted SHA-256 hashes.</p>
+          <div class="grid-2" id="adm-seats-grid"></div>
+        </div>
+
+        <form class="card" id="form-endpoints" style="display:flex;flex-direction:column;gap:12px;">
+          <h2>Fresh Apps Script Endpoints, Sync Tokens &amp; Security Policy</h2>
+          <div class="grid-3">
+            <div class="fg"><label for="cfg-idle">Idle Auto-Lock (Minutes, 2–120)</label><input id="cfg-idle" type="number" min="2" max="120" value="15" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="fg"><label for="url-admin">Admin Master DB URL</label><input id="url-admin" type="url" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+            <div class="fg"><label for="tok-admin">Admin Secret (Optional Override)</label><input id="tok-admin" type="password" placeholder="ADMIN_SECRET" /></div>
+            <div class="fg"><label for="url-hr">HR DB Web App URL</label><input id="url-hr" type="url" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+            <div class="fg"><label for="tok-hr">HR SYNC_TOKEN</label><input id="tok-hr" type="password" placeholder="HR SYNC_TOKEN" /></div>
+            <div class="fg"><label for="url-gate">Main Gate DB Web App URL</label><input id="url-gate" type="url" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+            <div class="fg"><label for="tok-gate">Gate SYNC_TOKEN</label><input id="tok-gate" type="password" placeholder="Gate SYNC_TOKEN" /></div>
+            <div class="fg"><label for="url-store">Store DB Web App URL</label><input id="url-store" type="url" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+            <div class="fg"><label for="tok-store">Store SYNC_TOKEN</label><input id="tok-store" type="password" placeholder="Store SYNC_TOKEN" /></div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Save Policy &amp; Endpoints</button>
+            <button type="button" class="btn btn-dark" id="btn-server-init-admin">Connect / Init Admin on Server</button>
+            <button type="button" class="btn btn-dark" id="btn-setup-vaults">Setup 4 Fresh Drive Vaults</button>
+            <button type="button" class="btn" id="btn-verify-chain">Verify Audit Chain</button>
+            <button type="button" class="btn" id="btn-run-digest">Run Daily Digest</button>
+            <button type="button" class="btn" id="btn-run-backup">Run Weekly Backup</button>
+          </div>
+          <div class="tbl-wrap hidden" id="adm-vault-ids-wrap">
+            <table>
+              <thead><tr><th>Department</th><th>Vault Folder ID (for Script Properties)</th><th>Link</th></tr></thead>
+              <tbody id="adm-vault-ids"></tbody>
+            </table>
+          </div>
+        </form>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <h2 style="margin:0;">Full Local Audit Log (Admin Only)</h2>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" id="btn-export-audit">Export Audit CSV</button>
+              <button type="button" class="btn btn-dark btn-sm" id="btn-export-backup">Download Full Backup JSON</button>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Time (UTC)</th><th>Username</th><th>Role</th><th>Action</th><th>Detail</th></tr></thead>
+              <tbody id="adm-audit-full"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: DOCUMENT VAULT REGISTRY (11 CATEGORIES) -->
+      <section class="adm-panel hidden" id="p-vault" style="display:flex;flex-direction:column;gap:14px;">
+        <form class="card" id="form-vault-doc" style="display:flex;flex-direction:column;gap:10px;">
+          <h2>Add Document Record to Vault Registry</h2>
+          <div class="grid-3">
+            <div class="fg"><label for="vd-mod">Department</label><select id="vd-mod"><option>HR</option><option>Main Gate</option><option>Store</option><option>Admin</option></select></div>
+            <div class="fg"><label for="vd-cat">Category (11 standard)</label><select id="vd-cat"></select></div>
+            <div class="fg"><label for="vd-ref">Ref / Emp / Tool ID</label><input id="vd-ref" placeholder="e.g. BHLS-OR-M-001" /></div>
+          </div>
+          <div class="grid-3">
+            <div class="fg"><label for="vd-title">Title *</label><input id="vd-title" required placeholder="Document title" /></div>
+            <div class="fg"><label for="vd-url">Google Drive URL</label><input id="vd-url" type="url" placeholder="https://drive.google.com/…" /></div>
+            <div class="fg"><label for="vd-exp">Expiry Date (optional)</label><input id="vd-exp" type="date" /></div>
+          </div>
+          <div class="fg"><label for="vd-note">Note</label><input id="vd-note" placeholder="Optional note" /></div>
+          <div><button type="submit" class="btn btn-primary btn-sm">Add Record</button></div>
+        </form>
+        <div class="card">
+          <div class="grid-2" style="margin-bottom:10px;">
+            <input type="search" id="vd-search" placeholder="Search vault records…" />
+            <select id="vd-filter-mod"><option value="">All Departments</option><option>HR</option><option>Main Gate</option><option>Store</option><option>Admin</option></select>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Dept</th><th>Title / Category</th><th>Ref</th><th>Expiry</th><th>Actions</th></tr></thead>
+              <tbody id="vd-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      BALSONS Heavy Lift &amp; Shift (BHLS) &bull; JTRWF Project &bull; Version 2027 &bull; <a href="./docs/user-manual/index.html">User Manual (EN/HI)</a>
+    </footer>
+
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <div class="bottom-nav-inner">
+        <button type="button" class="bnav-btn active" data-adm-panel="p-admin-dash"><span>Command</span></button>
+        <button type="button" class="bnav-btn" data-adm-panel="p-admin-dossier"><span>360°</span></button>
+        <a class="bnav-btn" href="./hr.html"><span>HR</span></a>
+        <a class="bnav-btn" href="./gate.html"><span>Gate</span></a>
+        <a class="bnav-btn" href="./store.html"><span>Store</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- 360° Slide-Over / Print Drawer -->
+  <div class="modal-backdrop hidden dos-drawer-bg" id="dos-drawer-bg"></div>
+  <div id="print-surface"></div>
+
+  <script src="./js/core/config.js"></script>
+  <script src="./js/core/schema.js"></script>
+  <script src="./js/core/storage.js"></script>
+  <script src="./js/core/csv.js"></script>
+  <script src="./js/core/auth.js"></script>
+  <script src="./js/core/sync.js"></script>
+  <script src="./js/core/qr.js"></script>
+  <script src="./js/core/vault.js"></script>
+  <script src="./js/modules/bridge.js"></script>
+  <script src="./js/modules/dossier.js"></script>
+  <script src="./js/modules/admin.js"></script>
+</body>
+</html>

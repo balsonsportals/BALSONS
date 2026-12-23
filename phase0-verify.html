@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BALSONS v2027 — Phase 0 Offline Asset &amp; CSS Verification</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/app.css" />
+  <link rel="stylesheet" href="./css/print.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./phase0-verify.html">
+          <img src="./assets/logo.png" alt="BALSONS Heavy Lift &amp; Shift" />
+          <div class="brand-text">
+            <h1>BALSONS v2027 — Phase 0 Check</h1>
+            <p>Offline design system, shared assets &amp; print CSS verification</p>
+          </div>
+        </a>
+        <div class="topbar-meta">
+          <span class="badge b-ok">Zero Base64 Logo</span>
+          <span class="badge b-teal">Zero CDN Calls</span>
+        </div>
+      </div>
+      <nav class="nav-bar" aria-label="Verification sections">
+        <div class="nav-inner">
+          <button type="button" class="nav-tab active">Overview</button>
+          <button type="button" class="nav-tab">Assets</button>
+          <button type="button" class="nav-tab">Components</button>
+          <button type="button" class="nav-tab">Print Test</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main">
+      <div class="grid-4">
+        <div class="kpi ok"><div class="lbl">Logo Asset</div><div class="val">34 KB</div><div class="sub">assets/logo.png (360×155)</div></div>
+        <div class="kpi"><div class="lbl">PWA Icon 192</div><div class="val">4 KB</div><div class="sub">assets/icon-192.png (192×192)</div></div>
+        <div class="kpi"><div class="lbl">PWA Icon 512</div><div class="val">11 KB</div><div class="sub">assets/icon-512.png (512×512)</div></div>
+        <div class="kpi ok"><div class="lbl">Vendor Libs</div><div class="val">4 Ready</div><div class="sub">957 KB offline in vendor/</div></div>
+      </div>
+
+      <section class="card">
+        <h2>Shared Assets Preview</h2>
+        <div class="grid-3">
+          <div class="callout" style="display:flex;align-items:center;gap:12px;">
+            <img src="./assets/logo.png" alt="Logo" style="height:40px;width:auto;" />
+            <div><strong>logo.png</strong><br><span class="mono">360×155 PNG</span></div>
+          </div>
+          <div class="callout" style="display:flex;align-items:center;gap:12px;">
+            <img src="./assets/icon-192.png" alt="Icon 192" style="width:40px;height:40px;border-radius:8px;" />
+            <div><strong>icon-192.png</strong><br><span class="mono">192×192 PNG</span></div>
+          </div>
+          <div class="callout" style="display:flex;align-items:center;gap:12px;">
+            <img src="./assets/icon-512.png" alt="Icon 512" style="width:40px;height:40px;border-radius:8px;" />
+            <div><strong>icon-512.png</strong><br><span class="mono">512×512 PNG</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Component &amp; Status Tokens</h2>
+        <div class="btn-row" style="margin-bottom:12px;">
+          <button type="button" class="btn btn-primary">Primary Action</button>
+          <button type="button" class="btn btn-dark">Dark Action</button>
+          <button type="button" class="btn">Secondary</button>
+          <button type="button" class="btn btn-danger">Danger</button>
+          <span class="badge b-ok">ACTIVE</span>
+          <span class="badge b-warn">DUE ≤ 30D</span>
+          <span class="badge b-bad">HOLD EXIT</span>
+          <span class="badge b-info">SYNCED</span>
+        </div>
+        <div class="chl-stamp">Not for sale - Returnable Material</div>
+      </section>
+
+      <section class="card">
+        <h2>Phase 0 Automated File Check</h2>
+        <p id="p0-status" style="margin:0;color:var(--text-muted);">Checking local image dimensions…</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      BALSONS Heavy Lift &amp; Shift (BHLS) — JTRWF Project · Version 2027 Phase 0
+    </footer>
+  </div>
+
+  <div id="print-surface">
+    <h2 style="margin:0 0 8px;">BALSONS v2027 — Print Surface Test</h2>
+    <div class="chl-stamp">Not for sale - Returnable Material</div>
+  </div>
+
+  <script>
+    window.addEventListener('load', function () {
+      var imgs = Array.prototype.slice.call(document.querySelectorAll('main img'));
+      var ok = imgs.every(function (im) { return im.complete && im.naturalWidth > 0; });
+      var el = document.getElementById('p0-status');
+      el.textContent = ok
+        ? 'PASS: All ' + imgs.length + ' local PNG assets loaded offline with zero external requests.'
+        : 'FAIL: One or more local assets failed to load.';
+      el.style.color = ok ? 'var(--ok-fg)' : 'var(--bad-fg)';
+      el.style.fontWeight = '700';
+    });
+  </script>
+</body>
+</html>

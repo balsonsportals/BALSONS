@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660">
+  <rect width="1200" height="660" rx="18" fill="#eef4f6"/>
+  <rect x="24" y="24" width="1152" height="612" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="24" y="24" width="1152" height="68" rx="14" fill="#003B47"/>
+  <rect x="24" y="64" width="1152" height="28" fill="#003B47"/>
+  <text x="54" y="62" font-family="Arial,sans-serif" font-size="24" font-weight="800" fill="#ffffff">Chapter 6 · Store Portal v2027 (261 SKUs, Safety Lock & RFQ)</text>
+  <text x="54" y="83" font-family="Arial,sans-serif" font-size="13" fill="#b8ecf4">store.html · STOREKEEPER / PROCUREMENT / ADMIN · 9 HSE Gaps · 70% Rental Rule</text>
+  <rect x="1030" y="42" width="124" height="32" rx="16" fill="#0396AF"/>
+  <text x="1092" y="63" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">BALSONS v2027</text>
+  
+    <rect x="54" y="120" width="250" height="96" rx="10" fill="#f8fcfd" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="54" y="120" width="6" height="96" rx="3" fill="#0396AF"/>
+  <text x="74" y="152" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#003B47">261 Baseline SKUs</text>
+  <text x="74" y="178" font-family="Arial,sans-serif" font-size="13" fill="#475569">HF-010 & HF-079 = TBD Qty</text>
+    <rect x="324" y="120" width="250" height="96" rx="10" fill="#f8fcfd" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="324" y="120" width="6" height="96" rx="3" fill="#b91c1c"/>
+  <text x="344" y="152" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#003B47">TPI/Cal Safety Lock</text>
+  <text x="344" y="178" font-family="Arial,sans-serif" font-size="13" fill="#475569">Blocks expired tool issue</text>
+    <rect x="594" y="120" width="250" height="96" rx="10" fill="#f8fcfd" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="594" y="120" width="6" height="96" rx="3" fill="#d97706"/>
+  <text x="614" y="152" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#003B47">Rental Burn-Rate</text>
+  <text x="614" y="178" font-family="Arial,sans-serif" font-size="13" fill="#475569">>=70% of L1 -> BUY NOW</text>
+    <rect x="864" y="120" width="282" height="96" rx="10" fill="#f8fcfd" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="864" y="120" width="6" height="96" rx="3" fill="#16a34a"/>
+  <text x="884" y="152" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#003B47">9 HSE Gaps Board</text>
+  <text x="884" y="178" font-family="Arial,sans-serif" font-size="13" fill="#475569">Promote directly to SP-xxx</text>
+    <rect x="54" y="244" width="530" height="350" rx="12" fill="#f8fcfd" stroke="#cbd5e1"/>
+    <text x="76" y="280" font-family="Arial,sans-serif" font-size="18" font-weight="800" fill="#003B47">Issue / Custody + Crew Kits + Signature</text>
+    <rect x="76" y="302" width="484" height="44" rx="8" fill="#fee2e2" stroke="#ef4444"/>
+    <text x="92" y="329" font-family="Arial,sans-serif" font-size="13" font-weight="800" fill="#991b1b">BLOCKED: Expired TPI/Cal or EXITED Worker</text>
+    <text x="76" y="374" font-family="Arial,sans-serif" font-size="14" fill="#334155">1-Click Kits:  + Rigging  ·  + Welding  ·  + Torque  ·  + Electrical</text>
+    <rect x="76" y="398" width="484" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="5 5"/>
+    <text x="318" y="454" font-family="Arial,sans-serif" font-size="14" fill="#64748b" text-anchor="middle">Custody Signature Canvas -> HOLD_EXIT Bridge</text>
+    <rect x="76" y="518" width="484" height="44" rx="8" fill="#0396AF"/>
+    <text x="318" y="546" font-family="Arial,sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">Confirm Issue &amp; Publish Store -> HR HOLD_EXIT</text>
+
+    <rect x="610" y="244" width="536" height="350" rx="12" fill="#f8fcfd" stroke="#cbd5e1"/>
+    <text x="632" y="280" font-family="Arial,sans-serif" font-size="18" font-weight="800" fill="#003B47">3-Vendor GST 18% RFQ Comparison</text>
+    <rect x="632" y="302" width="492" height="160" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="648" y="336" font-family="monospace" font-size="13" fill="#003B47">LR-001 | Vendor A / B / C -> Auto L1 + GST 18%</text>
+    <text x="648" y="370" font-family="monospace" font-size="13" fill="#92400e">HF-010 | TBD Qty -> Amber Warning in Summary</text>
+    <text x="648" y="404" font-family="monospace" font-size="13" fill="#334155">Pagination: 60 rows/page (fast on Android)</text>
+    <text x="648" y="438" font-family="monospace" font-size="13" fill="#166534">syncMerge: Newer timestamp wins in store-db</text>
+    <rect x="632" y="486" width="236" height="44" rx="8" fill="#003B47"/><text x="750" y="514" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Print GST 18% RFQ PDF</text>
+    <rect x="886" y="486" width="238" height="44" rx="8" fill="#0396AF"/><text x="1005" y="514" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Print QR Sticker Sheet</text>
+    
+  <g transform="translate(170,120)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+  </g><g transform="translate(440,120)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+  </g><g transform="translate(318,518)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+  </g><g transform="translate(750,486)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">4</text>
+  </g>
+</svg>

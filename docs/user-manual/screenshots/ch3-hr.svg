@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660">
+  <rect width="1200" height="660" rx="18" fill="#eef4f6"/>
+  <rect x="24" y="24" width="1152" height="612" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="24" y="24" width="1152" height="68" rx="14" fill="#003B47"/>
+  <rect x="24" y="64" width="1152" height="28" fill="#003B47"/>
+  <text x="54" y="62" font-family="Arial,sans-serif" font-size="24" font-weight="800" fill="#ffffff">Chapter 3 · HR Manager Portal (3 Payroll Tabs & 62×96mm ID Cards)</text>
+  <text x="54" y="83" font-family="Arial,sans-serif" font-size="13" fill="#b8ecf4">hr.html · Monthly · Daily (D1–D31) · Contract Employee · Locked Months</text>
+  <rect x="1030" y="42" width="124" height="32" rx="16" fill="#0396AF"/>
+  <text x="1092" y="63" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">BALSONS v2027</text>
+  
+    <rect x="54" y="114" width="1092" height="50" rx="10" fill="#003B47"/>
+    <rect x="68" y="124" width="160" height="30" rx="6" fill="#0d5664"/><text x="148" y="144" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Dashboard</text><rect x="244" y="124" width="160" height="30" rx="6" fill="#0d5664"/><text x="324" y="144" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Registrations</text><rect x="420" y="124" width="160" height="30" rx="6" fill="#0d5664"/><text x="500" y="144" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Directory</text><rect x="596" y="124" width="160" height="30" rx="6" fill="#0d5664"/><text x="676" y="144" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Attendance</text><rect x="772" y="124" width="160" height="30" rx="6" fill="#0396AF"/><text x="852" y="144" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Payroll & Billing</text><rect x="948" y="124" width="160" height="30" rx="6" fill="#0d5664"/><text x="1028" y="144" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Leaves</text>
+    <rect x="54" y="184" width="700" height="400" rx="12" fill="#f8fcfd" stroke="#cbd5e1"/>
+    <rect x="76" y="206" width="170" height="36" rx="8" fill="#003B47"/><text x="161" y="229" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1. Monthly Basis</text>
+    <rect x="256" y="206" width="170" height="36" rx="8" fill="#003B47"/><text x="341" y="229" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2. Daily Wages</text>
+    <rect x="436" y="206" width="210" height="36" rx="8" fill="#0396AF"/><text x="541" y="229" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3. Contract Employee</text>
+    <text x="76" y="276" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#003B47">EPF (15k/25k cap) · ESI (<=21k) · PT ₹200 (>=21k) · D1–D31 Cash Advances</text>
+    <rect x="76" y="298" width="656" height="46" rx="6" fill="#ECFAFC" stroke="#94a3b8"/>
+    <text x="90" y="326" font-family="monospace" font-size="13" fill="#003B47">BHLS-OR-C-001 · WO-JTR-2027 · Days: 26 · Rate: ₹950 · TDS · Balance</text>
+    <rect x="76" y="362" width="656" height="46" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="90" y="390" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#92400e">HOLD_EXIT Warning: Unreturned Store tool blocks final exit clearance</text>
+    <rect x="76" y="430" width="230" height="42" rx="8" fill="#b91c1c"/><text x="191" y="456" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Lock Month (6-Digit PIN)</text>
+    <rect x="322" y="430" width="200" height="42" rx="8" fill="#0396AF"/><text x="422" y="456" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Export NEFT CSV</text>
+    <rect x="536" y="430" width="196" height="42" rx="8" fill="#16a34a"/><text x="634" y="456" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Publish -> Gate</text>
+    <rect x="780" y="184" width="366" height="400" rx="12" fill="#ffffff" stroke="#003B47" stroke-width="2"/>
+    <text x="963" y="218" font-family="Arial,sans-serif" font-size="17" font-weight="800" fill="#003B47" text-anchor="middle">62×96mm ID Card + QR</text>
+    <rect x="860" y="240" width="206" height="310" rx="12" fill="#f8fcfd" stroke="#0396AF" stroke-width="2"/>
+    <rect x="860" y="240" width="206" height="54" rx="10" fill="#003B47"/>
+    <text x="963" y="274" font-family="Arial,sans-serif" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">BALSONS BHLS</text>
+    <rect x="920" y="310" width="86" height="96" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="963" y="364" font-family="Arial,sans-serif" font-size="12" fill="#475569" text-anchor="middle">PHOTO</text>
+    <text x="963" y="432" font-family="monospace" font-size="13" font-weight="800" fill="#003B47" text-anchor="middle">BHLS-OR-M-001</text>
+    <rect x="919" y="450" width="88" height="82" rx="6" fill="#000000"/>
+    <rect x="927" y="458" width="72" height="66" fill="#ffffff"/>
+    <text x="963" y="497" font-family="monospace" font-size="11" font-weight="700" fill="#000" text-anchor="middle">VERIFY QR</text>
+    
+  <g transform="translate(541,206)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+  </g><g transform="translate(191,430)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+  </g><g transform="translate(634,430)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+  </g><g transform="translate(1066,260)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">4</text>
+  </g>
+</svg>

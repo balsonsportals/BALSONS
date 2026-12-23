@@ -1,0 +1,110 @@
+/* BALSONS Enterprise Command Portal v2027 — Print Stylesheet (Phase 0)
+ * Exact print fidelity for:
+ *   1. Locked Returnable Material Challan v4 (A4, tilted red stamp, 12 rows)
+ *   2. Employee ID Cards (62×96mm front & back with crop marks)
+ *   3. Monthly / Daily Payslips & Wage Slips
+ *   4. GST 18% RFQ PDF & QR Asset Stickers
+ */
+
+#print-surface { display: none; }
+
+/* Locked Challan v4 Stamp (preserved from gate.html v3.0) */
+.chl-stamp {
+  display: inline-block;
+  border: 2px solid #b91c1c;
+  color: #b91c1c;
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transform: rotate(-8deg);
+  background: rgba(254, 226, 226, 0.25);
+}
+
+/* 62×96mm Employee ID Card Sheet Helper */
+.id-card-pair {
+  display: inline-flex;
+  gap: 8mm;
+  align-items: flex-start;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin-bottom: 6mm;
+}
+.id-card {
+  position: relative;
+  width: 62mm;
+  height: 96mm;
+  background: #ffffff;
+  border: 0.35mm solid #94a3b8;
+  border-radius: 3mm;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* QR Sticker Canvas Rule (preserved from gate.html v3.0) */
+#print-surface .qr-sticker-box canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+#print-surface .qr-sticker-box img { display: none !important; }
+
+.page-break { page-break-after: always; break-after: page; }
+.no-break { page-break-inside: avoid; break-inside: avoid; }
+
+@media print {
+  @page { margin: 8mm; }
+
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide interactive application chrome */
+  .topbar,
+  .nav-bar,
+  .bottom-nav,
+  .ent-dock,
+  .modal-backdrop,
+  .toast,
+  .no-print,
+  .main,
+  .footer {
+    display: none !important;
+  }
+
+  /* Show print surface exclusively when populated */
+  #print-surface {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  /* Allow printing a specific dossier drawer cleanly without 90vh clipping */
+  body.dos-printing .dos-drawer-bg {
+    display: block !important;
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  body.dos-printing .dos-drawer-bg .modal {
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  body.dos-printing .dos-drawer-bg .modal-bd {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+  body.dos-printing #print-surface { display: none !important; }
+}

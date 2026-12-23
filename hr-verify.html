@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#003B47" />
+  <title>BALSONS JTRWF — Employee ID Verification</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <script src="./js/core/pwa.js"></script>
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/app.css" />
+  <style>
+    body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; background: var(--bg); }
+    .ver-card { width: 100%; max-width: 400px; background: var(--surface); border-radius: 16px; box-shadow: var(--sh-md); border: 1px solid var(--border); overflow: hidden; }
+    .ver-hd { background: var(--bhls-teal); color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 10px; }
+    .ver-hd img { height: 30px; width: auto; background: #fff; border-radius: 4px; padding: 2px; }
+    .ver-bd { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  </style>
+</head>
+<body>
+  <main class="ver-card" role="main">
+    <div class="ver-hd">
+      <img src="./assets/logo.png" alt="BALSONS" />
+      <div>
+        <div style="font-size:13.5px;font-weight:800;">Employee ID Verification</div>
+        <div style="font-size:10.5px;opacity:.85;">Read-only public status &bull; Zero PII exposed</div>
+      </div>
+    </div>
+    <div class="ver-bd" id="ver-body">
+      <div style="text-align:center;color:var(--text-muted);padding:14px;">Checking ID…</div>
+    </div>
+  </main>
+
+  <script src="./js/core/config.js"></script>
+  <script src="./js/core/schema.js"></script>
+  <script src="./js/core/storage.js"></script>
+  <script src="./js/core/sync.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var cfg = window.BHLS.config;
+      var schema = window.BHLS.schema;
+      var storage = window.BHLS.storage;
+      var sync = window.BHLS.sync.createSyncClient({ store: storage });
+      var body = document.getElementById('ver-body');
+
+      function decodeB64Url(str) {
+        var b64 = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        return decodeURIComponent(escape(atob(b64)));
+      }
+
+      function renderCard(emp, sourceLabel) {
+        if (!emp) {
+          body.innerHTML =
+            '<div class="callout bad"><strong>ID Not Found</strong><br>No matching active or exited record could be verified for this QR code.</div>' +
+            '<a class="btn" href="./index.html">Back to Portal</a>';
+          return;
+        }
+        var isOk = emp.status === 'ACTIVE';
+        var polOk = /verified/i.test(emp.policeStatus || '');
+        var medOk = /fit/i.test(emp.medicalStatus || '');
+        body.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+            '<span class="mono" style="font-size:13px;font-weight:800;color:var(--bhls-teal);">' + schema.esc(emp.empId) + '</span>' +
+            '<span class="badge ' + (isOk ? 'b-ok' : 'b-bad') + '">' + schema.esc(emp.status) + '</span>' +
+          '</div>' +
+          '<div>' +
+            '<div style="font-size:18px;font-weight:800;color:var(--bhls-teal);">' + schema.esc(emp.name || 'Unnamed') + '</div>' +
+            '<div style="font-size:12px;color:var(--text-muted);">' + schema.esc(emp.role || emp.category || '-') + (emp.dept ? ' &bull; ' + schema.esc(emp.dept) : '') + '</div>' +
+          '</div>' +
+          '<div class="tbl-wrap"><table><tbody>' +
+            '<tr><th style="width:42%;">Site</th><td>' + schema.esc(emp.site || 'JTRWF Project') + '</td></tr>' +
+            '<tr><th>Category</th><td>' + schema.esc(emp.category || '-') + '</td></tr>' +
+            '<tr><th>Blood Group</th><td>' + schema.esc(emp.bloodGroup || '-') + '</td></tr>' +
+            '<tr><th>Police Verif</th><td><span class="badge ' + (polOk ? 'b-ok' : 'b-warn') + '">' + schema.esc(emp.policeStatus || 'Pending') + '</span></td></tr>' +
+            '<tr><th>Medical Fit</th><td><span class="badge ' + (medOk ? 'b-ok' : 'b-warn') + '">' + schema.esc(emp.medicalStatus || 'Pending') + '</span></td></tr>' +
+            '<tr><th>Safety Cert Due</th><td class="mono">' + schema.esc(emp.certDue || '-') + '</td></tr>' +
+            '<tr><th>ID Pass Expiry</th><td class="mono">' + schema.esc(emp.idExpiry || '-') + '</td></tr>' +
+          '</tbody></table></div>' +
+          '<div style="font-size:10.5px;color:var(--text-subtle);text-align:center;">Source: ' + schema.esc(sourceLabel) + '</div>';
+      }
+
+      async function run() {
+        var params = new URLSearchParams(window.location.search);
+        var id = (params.get('id') || '').trim().toUpperCase();
+        var dParam = params.get('d');
+        var qrData = null;
+        if (dParam) {
+          try {
+            var parsed = JSON.parse(decodeB64Url(dParam));
+            qrData = schema.projectEmployeeForVerify(parsed);
+            if (!id && qrData) id = qrData.empId;
+          } catch (e) {}
+        }
+
+        // 1. Try HR Apps Script public minimal verify endpoint if configured
+        var appCfg = storage.get(cfg.STORAGE_KEYS.config, {}) || {};
+        var hrUrl = (appCfg.endpoints && appCfg.endpoints.hr) || '';
+        if (id && hrUrl && navigator.onLine) {
+          var res = await sync.getJSON(hrUrl, { action: 'verifyEmployee', id: id }, { includeAuth: false });
+          if (res && res.ok && res.employee) {
+            renderCard(schema.projectEmployeeForVerify(res.employee), 'BALSONS HR Server (Live)');
+            return;
+          }
+        }
+
+        // 2. Fallback to local canonical HR store (strictly projected -> ZERO PII)
+        if (id) {
+          var hr = storage.get(cfg.STORAGE_KEYS.hr, storage.defaults.hr());
+          var local = (hr.employees || []).find(function (e) {
+            return e && String(e.empId || '').toUpperCase() === id;
+          });
+          if (local) {
+            renderCard(schema.projectEmployeeForVerify(local), 'Device HR Cache');
+            return;
+          }
+        }
+
+        // 3. Fallback to minimal QR payload
+        renderCard(qrData, 'Embedded QR Badge Data');
+      }
+
+      run();
+    })();
+  </script>
+</body>
+</html>

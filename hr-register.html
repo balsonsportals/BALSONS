@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#003B47" />
+  <title>BALSONS JTRWF — Employee Self-Registration (10 Languages)</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <script src="./js/core/pwa.js"></script>
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/app.css" />
+  <style>
+    .reg-wrap { max-width: 780px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .lang-pill { padding: 5px 10px; border-radius: var(--r-pill); font-size: 11.5px; font-weight: 700; border: 1px solid var(--border-strong); background: var(--surface); color: var(--bhls-teal); cursor: pointer; }
+    .lang-pill.active { background: var(--bhls-cyan); border-color: var(--bhls-cyan); color: #fff; }
+    .photo-box { width: 108px; height: 126px; border: 2px dashed var(--bhls-cyan); border-radius: var(--r-md); background: var(--bhls-aqua); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; font-size: 11px; color: var(--text-muted); text-align: center; }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./assets/logo.png" alt="BALSONS Heavy Lift &amp; Shift" />
+        <div class="brand-text">
+          <h1 data-i18n="formTitle">Employee Registration Form</h1>
+          <p data-i18n="formSub">BALSONS Heavy Lift &amp; Shift &bull; JTRWF Project</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <select id="reg-lang-select" aria-label="Language" style="width:auto;min-width:135px;"></select>
+      </div>
+    </div>
+  </header>
+
+  <main class="reg-wrap">
+    <div class="card">
+      <div class="btn-row" id="reg-lang-pills"></div>
+    </div>
+
+    <div class="card hidden" id="reg-success-card" style="border:2px solid var(--bhls-cyan);">
+      <h2 data-i18n="successTitle">Registration Submitted Successfully</h2>
+      <p id="reg-success-msg" style="margin:6px 0 10px;font-size:12.5px;color:var(--text-muted);"></p>
+      <div class="callout" style="margin-bottom:10px;">
+        <span data-i18n="refIdLabel">Reference ID:</span> <strong class="mono" id="reg-receipt-id"></strong>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-reg-another">Submit Another</button>
+        <a class="btn" href="./index.html">Back to Login</a>
+      </div>
+    </div>
+
+    <form id="form-self-reg" style="display:flex;flex-direction:column;gap:14px;" autocomplete="off">
+      <!-- Personal Information & Passport Photo -->
+      <section class="card">
+        <h2 data-i18n="sec2Title">Personal Information &amp; Passport Photo</h2>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-bottom:12px;">
+          <div class="photo-box" id="reg-photo-box">Photo</div>
+          <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:8px;">
+            <label for="reg-file-photo" style="font-size:11.5px;font-weight:700;color:var(--text-muted);" data-i18n="photoLabel">Capture / Upload Passport Photo</label>
+            <input type="file" id="reg-file-photo" accept="image/jpeg,image/png,image/webp" capture="user" />
+            <span style="font-size:11px;color:var(--text-subtle);">Auto-compressed on device for fast upload.</span>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="fg"><label for="reg-name" data-i18n="lblName">Full Legal Name *</label><input type="text" id="reg-name" required /></div>
+          <div class="fg"><label for="reg-father" data-i18n="lblFather">Father / Guardian Name *</label><input type="text" id="reg-father" required /></div>
+          <div class="fg"><label for="reg-dob" data-i18n="lblDob">Date of Birth *</label><input type="date" id="reg-dob" required /></div>
+          <div class="fg"><label for="reg-gender" data-i18n="lblGender">Gender</label><select id="reg-gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="fg"><label for="reg-blood" data-i18n="lblBlood">Blood Group</label><select id="reg-blood"><option value="">—</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+          <div class="fg"><label for="reg-phone" data-i18n="lblPhone">Mobile Number *</label><input type="tel" id="reg-phone" required placeholder="+91 98XXXXXXXX" /></div>
+          <div class="fg"><label for="reg-emergency" data-i18n="lblEmergency">Emergency Contact *</label><input type="text" id="reg-emergency" required placeholder="Relation — +91..." /></div>
+          <div class="fg"><label for="reg-address" data-i18n="lblAddress">Permanent Address *</label><textarea id="reg-address" rows="2" required></textarea></div>
+        </div>
+      </section>
+
+      <!-- Trade & Safety -->
+      <section class="card">
+        <h2 data-i18n="sec3Title">Trade, Qualification &amp; Safety Certification</h2>
+        <div class="grid-2">
+          <div class="fg"><label for="reg-role" data-i18n="lblRole">Trade / Designation *</label><input type="text" id="reg-role" required placeholder="e.g. TIG Welder / Rigger / Fitter" /></div>
+          <div class="fg"><label for="reg-dept" data-i18n="lblDept">Department</label><select id="reg-dept"></select></div>
+          <div class="fg"><label for="reg-site" data-i18n="lblSite">Site</label><input type="text" id="reg-site" value="JTRWF Project" /></div>
+          <div class="fg"><label for="reg-qual" data-i18n="lblQual">Qualification</label><input type="text" id="reg-qual" placeholder="e.g. ITI / Diploma / B.E." /></div>
+          <div class="fg"><label for="reg-cert-type" data-i18n="lblCertType">Safety Certificate Type</label><input type="text" id="reg-cert-type" placeholder="e.g. IBR Welder / Rigging" /></div>
+          <div class="fg"><label for="reg-cert-due" data-i18n="lblCertDue">Certificate Expiry Date</label><input type="date" id="reg-cert-due" /></div>
+        </div>
+      </section>
+
+      <!-- Statutory KYC & Bank -->
+      <section class="card">
+        <h2 data-i18n="sec4Title">Statutory KYC &amp; Bank Details</h2>
+        <div class="grid-2">
+          <div class="fg"><label for="reg-aadhaar" data-i18n="lblAadhaar">Aadhaar Number</label><input type="text" id="reg-aadhaar" inputmode="numeric" maxlength="14" /></div>
+          <div class="fg"><label for="reg-pan" data-i18n="lblPan">PAN Number</label><input type="text" id="reg-pan" maxlength="10" style="text-transform:uppercase;" /></div>
+          <div class="fg"><label for="reg-uan" data-i18n="lblUan">PF / UAN</label><input type="text" id="reg-uan" /></div>
+          <div class="fg"><label for="reg-esic" data-i18n="lblEsic">ESIC Number</label><input type="text" id="reg-esic" /></div>
+          <div class="fg"><label for="reg-bank-name" data-i18n="lblBankName">Bank Name</label><input type="text" id="reg-bank-name" /></div>
+          <div class="fg"><label for="reg-bank-acc" data-i18n="lblBankAcc">Account Number</label><input type="text" id="reg-bank-acc" inputmode="numeric" /></div>
+          <div class="fg"><label for="reg-ifsc" data-i18n="lblIfsc">IFSC Code</label><input type="text" id="reg-ifsc" maxlength="11" style="text-transform:uppercase;" /></div>
+        </div>
+      </section>
+
+      <!-- Document Attachments -->
+      <section class="card">
+        <h2 data-i18n="sec5Title">Document Attachments (JPEG / PNG / WebP / PDF)</h2>
+        <div class="grid-2">
+          <div class="fg"><label for="reg-file-aadhaar" data-i18n="lblFileAadhaar">Aadhaar Copy</label><input type="file" id="reg-file-aadhaar" accept="image/jpeg,image/png,image/webp,application/pdf" /></div>
+          <div class="fg"><label for="reg-file-pan" data-i18n="lblFilePan">PAN Card Copy</label><input type="file" id="reg-file-pan" accept="image/jpeg,image/png,image/webp,application/pdf" /></div>
+          <div class="fg"><label for="reg-file-bank" data-i18n="lblFileBank">Bank Passbook / Cancelled Cheque</label><input type="file" id="reg-file-bank" accept="image/jpeg,image/png,image/webp,application/pdf" /></div>
+          <div class="fg"><label for="reg-file-cert" data-i18n="lblFileCert">Trade / Safety Certificate</label><input type="file" id="reg-file-cert" accept="image/jpeg,image/png,image/webp,application/pdf" /></div>
+        </div>
+      </section>
+
+      <!-- Declaration & Signature -->
+      <section class="card">
+        <h2 data-i18n="sec6Title">Declaration &amp; Digital Signature</h2>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;margin-bottom:10px;">
+          <input type="checkbox" id="reg-agree" required style="width:auto;margin-top:2px;" />
+          <span data-i18n="declaration">I confirm all details and documents provided above are true and accurate to the best of my knowledge.</span>
+        </label>
+        <canvas id="reg-sig-canvas" class="sig-canvas" width="540" height="160"></canvas>
+        <div class="btn-row" style="margin-top:8px;">
+          <button type="button" class="btn btn-sm" id="btn-sig-clear">Clear Signature</button>
+          <button type="submit" class="btn btn-primary" id="btn-reg-submit">Submit Registration</button>
+        </div>
+        <div id="reg-err" style="color:var(--bhls-crimson);font-size:12px;font-weight:700;margin-top:8px;"></div>
+      </section>
+    </form>
+  </main>
+
+  <footer class="footer">
+    BALSONS Heavy Lift &amp; Shift (BHLS) &bull; Public Worker Onboarding Form &bull; Version 2027
+  </footer>
+
+  <script src="./js/core/config.js"></script>
+  <script src="./js/core/schema.js"></script>
+  <script src="./js/core/storage.js"></script>
+  <script src="./js/core/sync.js"></script>
+  <script src="./js/modules/hr-i18n.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var cfg = window.BHLS.config;
+      var schema = window.BHLS.schema;
+      var storage = window.BHLS.storage;
+      var sync = window.BHLS.sync.createSyncClient({ store: storage });
+      var I18N = window.BHLS.hrI18n || {};
+      var LANG_KEY = 'balsons_v27_reg_lang';
+      var curLang = 'en';
+      var att = { photo: '', aadhaar: '', pan: '', bank: '', cert: '' };
+      var hasSig = false;
+
+      function $(id) { return document.getElementById(id); }
+
+      function applyLang(code) {
+        if (!I18N[code]) code = 'en';
+        curLang = code;
+        try { localStorage.setItem(LANG_KEY, code); } catch (e) {}
+        var dict = I18N[code] || {};
+        $('reg-lang-select').value = code;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var k = el.getAttribute('data-i18n');
+          if (dict[k]) el.textContent = dict[k];
+        });
+        document.querySelectorAll('[data-lang-pill]').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-lang-pill') === code);
+        });
+      }
+
+      function compressFile(file, maxDim, cb) {
+        if (!file) { cb(''); return; }
+        var allowed = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+        if (allowed.indexOf(file.type) === -1) {
+          $('reg-err').textContent = 'Only JPEG, PNG, WebP, or PDF files are accepted.';
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function () {
+          if (file.type === 'application/pdf') {
+            if (file.size > 4 * 1024 * 1024) {
+              $('reg-err').textContent = 'PDF exceeds 4 MB limit.';
+              return;
+            }
+            cb(String(reader.result));
+            return;
+          }
+          var img = new Image();
+          img.onload = function () {
+            var scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            var c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(img.width * scale));
+            c.height = Math.max(1, Math.round(img.height * scale));
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            cb(c.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = String(reader.result);
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function initSig() {
+        var cv = $('reg-sig-canvas');
+        var ctx = cv.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.strokeStyle = '#003B47';
+        var down = false;
+        var pos = function (e) {
+          var r = cv.getBoundingClientRect();
+          var cx = e.touches ? e.touches[0].clientX : e.clientX;
+          var cy = e.touches ? e.touches[0].clientY : e.clientY;
+          return { x: (cx - r.left) * (cv.width / r.width), y: (cy - r.top) * (cv.height / r.height) };
+        };
+        cv.addEventListener('mousedown', function (e) { down = true; hasSig = true; var p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+        cv.addEventListener('mousemove', function (e) { if (!down) return; var p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+        window.addEventListener('mouseup', function () { down = false; });
+        cv.addEventListener('touchstart', function (e) { down = true; hasSig = true; var p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); }, { passive: false });
+        cv.addEventListener('touchmove', function (e) { if (!down) return; var p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); }, { passive: false });
+        window.addEventListener('touchend', function () { down = false; });
+        $('btn-sig-clear').addEventListener('click', function () {
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height); hasSig = false;
+        });
+      }
+
+      // Populate languages & depts
+      var codes = Object.keys(I18N);
+      $('reg-lang-select').innerHTML = codes.map(function (c) {
+        return '<option value="' + schema.esc(c) + '">' + schema.esc(I18N[c].native + ' (' + I18N[c].enName + ')') + '</option>';
+      }).join('');
+      $('reg-lang-pills').innerHTML = codes.map(function (c) {
+        return '<button type="button" class="lang-pill" data-lang-pill="' + schema.esc(c) + '">' + schema.esc(I18N[c].native) + '</button>';
+      }).join('');
+      $('reg-dept').innerHTML = cfg.HR_DEPTS.map(function (d) {
+        return '<option value="' + schema.esc(d) + '">' + schema.esc(d) + '</option>';
+      }).join('');
+
+      $('reg-lang-select').addEventListener('change', function (e) { applyLang(e.target.value); });
+      $('reg-lang-pills').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-lang-pill]');
+        if (b) applyLang(b.getAttribute('data-lang-pill'));
+      });
+
+      // File compression handlers
+      $('reg-file-photo').addEventListener('change', function (e) {
+        compressFile(e.target.files && e.target.files[0], 240, function (url) {
+          att.photo = url;
+          $('reg-photo-box').innerHTML = url ? '<img src="' + url + '" alt="Photo" />' : 'Photo';
+        });
+      });
+      ['aadhaar', 'pan', 'bank', 'cert'].forEach(function (k) {
+        $('reg-file-' + k).addEventListener('change', function (e) {
+          compressFile(e.target.files && e.target.files[0], 900, function (url) { att[k] = url; });
+        });
+      });
+
+      initSig();
+      var params = new URLSearchParams(window.location.search);
+      var urlLang = params.get('lang');
+      var savedLang = 'en';
+      try { savedLang = localStorage.getItem(LANG_KEY) || 'en'; } catch (e) {}
+      applyLang(urlLang && I18N[urlLang] ? urlLang : savedLang);
+
+      $('form-self-reg').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        $('reg-err').textContent = '';
+        if (!hasSig) { $('reg-err').textContent = 'Please sign inside the signature box before submitting.'; return; }
+        var regId = 'REG-' + Date.now();
+        var reg = {
+          regId: regId,
+          language: curLang,
+          submittedAt: schema.nowISO(),
+          category: 'Unassigned (HR to Decide)',
+          name: $('reg-name').value.trim(),
+          fatherName: $('reg-father').value.trim(),
+          dob: $('reg-dob').value,
+          gender: $('reg-gender').value,
+          bloodGroup: $('reg-blood').value,
+          phone: $('reg-phone').value.trim(),
+          emergencyContact: $('reg-emergency').value.trim(),
+          address: $('reg-address').value.trim(),
+          role: $('reg-role').value.trim(),
+          dept: $('reg-dept').value,
+          site: $('reg-site').value.trim() || 'JTRWF Project',
+          qual: $('reg-qual').value.trim(),
+          certType: $('reg-cert-type').value.trim(),
+          certDue: $('reg-cert-due').value,
+          aadhaar: $('reg-aadhaar').value.trim(),
+          pan: $('reg-pan').value.trim().toUpperCase(),
+          uan: $('reg-uan').value.trim(),
+          esic: $('reg-esic').value.trim(),
+          bankName: $('reg-bank-name').value.trim(),
+          bankAcc: $('reg-bank-acc').value.trim(),
+          ifsc: $('reg-ifsc').value.trim().toUpperCase(),
+          attachments: { photo: att.photo, aadhaar: att.aadhaar, pan: att.pan, bank: att.bank, cert: att.cert },
+          signature: $('reg-sig-canvas').toDataURL('image/png'),
+          status: 'Pending'
+        };
+
+        var hr = storage.get(cfg.STORAGE_KEYS.hr, storage.defaults.hr());
+        hr.registrations = Array.isArray(hr.registrations) ? hr.registrations : [];
+        hr.registrations.push(reg);
+        storage.set(cfg.STORAGE_KEYS.hr, hr);
+
+        var syncParam = params.get('sync') || '';
+        var appCfg = storage.get(cfg.STORAGE_KEYS.config, {}) || {};
+        var targetUrl = (/^https:\/\//i.test(syncParam) ? syncParam : '') || (appCfg.endpoints && appCfg.endpoints.hr) || '';
+        var statusNote = 'Saved on this device. Show Reference ID to HR.';
+
+        if (targetUrl) {
+          $('btn-reg-submit').disabled = true;
+          var srv = await sync.postJSON(targetUrl, { action: 'submit_registration', registration: reg }, { queueIfOffline: true });
+          $('btn-reg-submit').disabled = false;
+          if (srv && srv.ok) statusNote = 'Submitted directly to BALSONS HR Portal.';
+          else if (srv && srv.queued) statusNote = 'Offline right now — queued for automatic upload when internet returns.';
+        }
+
+        $('reg-receipt-id').textContent = regId;
+        $('reg-success-msg').textContent = statusNote;
+        $('form-self-reg').classList.add('hidden');
+        $('reg-success-card').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      $('btn-reg-another').addEventListener('click', function () {
+        $('form-self-reg').reset();
+        att = { photo: '', aadhaar: '', pan: '', bank: '', cert: '' };
+        $('reg-photo-box').textContent = 'Photo';
+        $('btn-sig-clear').click();
+        $('reg-success-card').classList.add('hidden');
+        $('form-self-reg').classList.remove('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>

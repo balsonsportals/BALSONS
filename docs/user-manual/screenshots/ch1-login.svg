@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660">
+  <rect width="1200" height="660" rx="18" fill="#eef4f6"/>
+  <rect x="24" y="24" width="1152" height="612" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="24" y="24" width="1152" height="68" rx="14" fill="#003B47"/>
+  <rect x="24" y="64" width="1152" height="28" fill="#003B47"/>
+  <text x="54" y="62" font-family="Arial,sans-serif" font-size="24" font-weight="800" fill="#ffffff">Chapter 1 · Sign In, First-Run Setup & 6-Digit PIN Keypad</text>
+  <text x="54" y="83" font-family="Arial,sans-serif" font-size="13" fill="#b8ecf4">index.html · Username + Strictly 6-Digit PIN · Offline PWA Install</text>
+  <rect x="1030" y="42" width="124" height="32" rx="16" fill="#0396AF"/>
+  <text x="1092" y="63" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">BALSONS v2027</text>
+  
+    <rect x="340" y="120" width="520" height="470" rx="16" fill="#ffffff" stroke="#0396AF" stroke-width="2.5"/>
+    <text x="600" y="162" font-family="Arial,sans-serif" font-size="22" font-weight="800" fill="#003B47" text-anchor="middle">BALSONS Enterprise Login</text>
+    <rect x="385" y="190" width="430" height="46" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="405" y="219" font-family="monospace" font-size="16" fill="#334155">admin.manager</text>
+    <g transform="translate(465,268)">
+      <circle cx="0" cy="0" r="11" fill="#003B47" stroke="#003B47" stroke-width="2.5"/><circle cx="54" cy="0" r="11" fill="#003B47" stroke="#003B47" stroke-width="2.5"/><circle cx="108" cy="0" r="11" fill="#003B47" stroke="#003B47" stroke-width="2.5"/><circle cx="162" cy="0" r="11" fill="#003B47" stroke="#003B47" stroke-width="2.5"/><circle cx="216" cy="0" r="11" fill="#ffffff" stroke="#003B47" stroke-width="2.5"/><circle cx="270" cy="0" r="11" fill="#ffffff" stroke="#003B47" stroke-width="2.5"/>
+    </g>
+    <g font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#003B47" text-anchor="middle">
+      <rect x="372" y="310" width="96" height="44" rx="8" fill="#ECFAFC" stroke="#0396AF"/><text x="420" y="339">1</text><rect x="492" y="310" width="96" height="44" rx="8" fill="#ECFAFC" stroke="#0396AF"/><text x="540" y="339">2</text><rect x="612" y="310" width="96" height="44" rx="8" fill="#ECFAFC" stroke="#0396AF"/><text x="660" y="339">3</text><rect x="372" y="366" width="96" height="44" rx="8" fill="#ECFAFC" stroke="#0396AF"/><text x="420" y="395">4</text><rect x="492" y="366" width="96" height="44" rx="8" fill="#ECFAFC" stroke="#0396AF"/><text x="540" y="395">5</text><rect x="612" y="366" width="96" height="44" rx="8" fill="#ECFAFC" stroke="#0396AF"/><text x="660" y="395">6</text><rect x="372" y="422" width="96" height="44" rx="8" fill="#ECFAFC" stroke="#0396AF"/><text x="420" y="451">7</text><rect x="492" y="422" width="96" height="44" rx="8" fill="#ECFAFC" stroke="#0396AF"/><text x="540" y="451">8</text><rect x="612" y="422" width="96" height="44" rx="8" fill="#ECFAFC" stroke="#0396AF"/><text x="660" y="451">9</text><rect x="372" y="478" width="96" height="44" rx="8" fill="#fee2e2" stroke="#0396AF"/><text x="420" y="507">C</text><rect x="492" y="478" width="96" height="44" rx="8" fill="#ECFAFC" stroke="#0396AF"/><text x="540" y="507">0</text><rect x="612" y="478" width="96" height="44" rx="8" fill="#ECFAFC" stroke="#0396AF"/><text x="660" y="507">⌫</text>
+    </g>
+    <rect x="385" y="538" width="430" height="36" rx="8" fill="#0396AF"/>
+    <text x="600" y="562" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Sign In (Auto-submits at 6 digits)</text>
+    <rect x="58" y="160" width="240" height="120" rx="10" fill="#f8fcfd" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="58" y="160" width="6" height="120" rx="3" fill="#d97706"/>
+  <text x="78" y="192" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#003B47">Connect New Phone</text>
+  <text x="78" y="218" font-family="Arial,sans-serif" font-size="13" fill="#475569">Paste Admin DB https:// URL</text>
+    <rect x="58" y="320" width="240" height="120" rx="10" fill="#f8fcfd" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="58" y="320" width="6" height="120" rx="3" fill="#16a34a"/>
+  <text x="78" y="352" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#003B47">Install as App (PWA)</text>
+  <text x="78" y="378" font-family="Arial,sans-serif" font-size="13" fill="#475569">Chrome Menu -> Install app</text>
+    <rect x="900" y="160" width="240" height="120" rx="10" fill="#f8fcfd" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="900" y="160" width="6" height="120" rx="3" fill="#b91c1c"/>
+  <text x="920" y="192" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#003B47">5-Try Lockout Guard</text>
+  <text x="920" y="218" font-family="Arial,sans-serif" font-size="13" fill="#475569">30s lock on wrong PIN</text>
+    <rect x="900" y="320" width="240" height="120" rx="10" fill="#f8fcfd" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="900" y="320" width="6" height="120" rx="3" fill="#003B47"/>
+  <text x="920" y="352" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#003B47">Auto-Lock Timer</text>
+  <text x="920" y="378" font-family="Arial,sans-serif" font-size="13" fill="#475569">Idle timeout synced from Admin</text>
+    
+  <g transform="translate(375,213)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+  </g><g transform="translate(408,330)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+  </g><g transform="translate(298,182)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+  </g><g transform="translate(298,342)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">4</text>
+  </g>
+</svg>

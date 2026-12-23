@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660">
+  <rect width="1200" height="660" rx="18" fill="#eef4f6"/>
+  <rect x="24" y="24" width="1152" height="612" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="24" y="24" width="1152" height="68" rx="14" fill="#003B47"/>
+  <rect x="24" y="64" width="1152" height="28" fill="#003B47"/>
+  <text x="54" y="62" font-family="Arial,sans-serif" font-size="24" font-weight="800" fill="#ffffff">Chapter 4 · Public Worker Pages (No PIN Required)</text>
+  <text x="54" y="83" font-family="Arial,sans-serif" font-size="13" fill="#b8ecf4">hr-register.html (10 Languages) · hr-verify.html (Zero-PII QR Check)</text>
+  <rect x="1030" y="42" width="124" height="32" rx="16" fill="#0396AF"/>
+  <text x="1092" y="63" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">BALSONS v2027</text>
+  
+    <rect x="90" y="130" width="470" height="470" rx="22" fill="#ffffff" stroke="#003B47" stroke-width="3"/>
+    <rect x="90" y="130" width="470" height="58" rx="18" fill="#0396AF"/>
+    <text x="325" y="166" font-family="Arial,sans-serif" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">hr-register.html (Self-Registration)</text>
+    <text x="120" y="218" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#003B47">10 Languages: EN · हिन्दी · मराठी · ଓଡ଼ିଆ · বাংলা…</text>
+    <rect x="120" y="236" width="130" height="145" rx="10" fill="#ECFAFC" stroke="#0396AF" stroke-dasharray="6 4"/>
+    <text x="185" y="314" font-family="Arial,sans-serif" font-size="13" fill="#003B47" text-anchor="middle">Camera Photo</text>
+    <rect x="268" y="236" width="260" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="282" y="259" font-family="Arial,sans-serif" font-size="13" fill="#334155">Full Name / पूरा नाम</text>
+    <rect x="268" y="286" width="260" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="282" y="309" font-family="Arial,sans-serif" font-size="13" fill="#334155">Mobile + Aadhaar / KYC</text>
+    <rect x="268" y="336" width="260" height="44" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="282" y="363" font-family="Arial,sans-serif" font-size="13" fill="#334155">4 Attachments (JPEG/PDF)</text>
+    <rect x="120" y="408" width="408" height="90" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="5 5"/>
+    <text x="324" y="458" font-family="Arial,sans-serif" font-size="14" fill="#64748b" text-anchor="middle">Signature Pad (Finger / Touch)</text>
+    <rect x="120" y="518" width="408" height="48" rx="10" fill="#16a34a"/>
+    <text x="324" y="548" font-family="Arial,sans-serif" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle">Submit (Offline Queue Supported)</text>
+
+    <rect x="640" y="130" width="470" height="470" rx="22" fill="#ffffff" stroke="#003B47" stroke-width="3"/>
+    <rect x="640" y="130" width="470" height="58" rx="18" fill="#003B47"/>
+    <text x="875" y="166" font-family="Arial,sans-serif" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">hr-verify.html (QR Verify Card)</text>
+    <rect x="755" y="230" width="240" height="46" rx="23" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="875" y="260" font-family="Arial,sans-serif" font-size="18" font-weight="800" fill="#166534" text-anchor="middle">✓ ACTIVE PASS</text>
+    <text x="875" y="318" font-family="monospace" font-size="22" font-weight="800" fill="#003B47" text-anchor="middle">BHLS-OR-M-001</text>
+    <text x="875" y="354" font-family="Arial,sans-serif" font-size="16" fill="#334155" text-anchor="middle">Dept: Rigging &amp; Crane · Blood: O+</text>
+    <text x="875" y="388" font-family="Arial,sans-serif" font-size="14" fill="#475569" text-anchor="middle">Police: Verified · Medical: Fit</text>
+    <rect x="690" y="438" width="370" height="94" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="875" y="476" font-family="Arial,sans-serif" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">STRICT ZERO-PII PRIVACY</text>
+    <text x="875" y="502" font-family="Arial,sans-serif" font-size="12" fill="#7f1d1d" text-anchor="middle">No salary, Aadhaar, PAN, bank or phone exposed</text>
+    
+  <g transform="translate(120,210)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+  </g><g transform="translate(185,240)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+  </g><g transform="translate(528,536)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+  </g><g transform="translate(875,215)">
+    <circle r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="3"/>
+    <text y="6" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">4</text>
+  </g>
+</svg>

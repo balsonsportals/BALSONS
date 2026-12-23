@@ -1,0 +1,33 @@
+{
+  "name": "BALSONS Enterprise Command Portal v2027",
+  "short_name": "BALSONS v2027",
+  "description": "Offline-first enterprise operations suite for HR, Main Gate, Store & Admin (BHLS — JTRWF Project).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#003B47",
+  "theme_color": "#003B47",
+  "lang": "en",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "HR Portal", "short_name": "HR", "url": "./hr.html" },
+    { "name": "Main Gate", "short_name": "Gate", "url": "./gate.html" },
+    { "name": "Store Manager", "short_name": "Store", "url": "./store.html" },
+    { "name": "Admin Command", "short_name": "Admin", "url": "./admin.html" }
+  ]
+}

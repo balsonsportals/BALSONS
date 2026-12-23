@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#003B47" />
+  <title>BALSONS v2027 — Main Gate Material &amp; Equipment Portal</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <script src="./js/core/pwa.js"></script>
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/app.css" />
+  <link rel="stylesheet" href="./css/print.css" />
+  <style>
+    .qr-box { width: 100%; max-width: 360px; margin: 0 auto; border-radius: var(--r-md); overflow: hidden; background: #000; }
+    .chl-item-row { display: grid; grid-template-columns: 2fr 0.8fr 0.8fr 0.8fr auto; gap: 6px; align-items: center; }
+    @media (max-width: 680px) {
+      .chl-item-row { grid-template-columns: 1fr 1fr; }
+      .bottom-nav { display: block; }
+      .app-shell { padding-bottom: calc(var(--bnav-h) + 18px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./gate.html">
+          <img src="./assets/logo.png" alt="BALSONS Heavy Lift &amp; Shift" />
+          <div class="brand-text">
+            <h1>Main Gate Portal</h1>
+            <p>JTRWF Project &bull; Weighbridge &bull; Challan v4 &bull; Smart QR</p>
+          </div>
+        </a>
+        <div class="topbar-meta">
+          <a class="btn btn-sm hidden" id="hdr-back-admin" href="./admin.html">&larr; Admin</a>
+          <span class="badge b-teal" id="hdr-user">gate</span>
+          <button type="button" class="btn btn-sm" id="btn-mode-toggle" title="Switch Guard / Admin edit mode">Mode: GUARD</button>
+          <span class="badge b-gray mono" id="hdr-idle">Auto-lock 15:00</span>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-open-qr">QR Scan</button>
+          <button type="button" class="btn btn-sm" id="btn-sync-gate">Sync</button>
+          <button type="button" class="btn btn-sm btn-danger" id="btn-lock">Lock</button>
+        </div>
+      </div>
+
+      <nav class="nav-bar" aria-label="Gate navigation">
+        <div class="nav-inner">
+          <button type="button" class="nav-tab active" data-gt-tab="dashboard">Dashboard</button>
+          <div class="nav-dd">
+            <button type="button" class="nav-tab">Material ▾</button>
+            <div class="nav-dd-menu">
+              <button type="button" class="nav-dd-item" data-gt-tab="inward">Material Inward</button>
+              <button type="button" class="nav-dd-item" data-gt-tab="outward">Material Outward</button>
+              <button type="button" class="nav-dd-item" data-gt-tab="challans">Returnable Challan v4</button>
+            </div>
+          </div>
+          <div class="nav-dd">
+            <button type="button" class="nav-tab">Gate Logs ▾</button>
+            <div class="nav-dd-menu">
+              <button type="button" class="nav-dd-item" data-gt-tab="visitors">Visitors &amp; Passes</button>
+              <button type="button" class="nav-dd-item" data-gt-tab="contractors">Contractors</button>
+              <button type="button" class="nav-dd-item" data-gt-tab="vehicles">Vehicles &amp; Drivers</button>
+            </div>
+          </div>
+          <button type="button" class="nav-tab" data-gt-tab="challans">Challan v4</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- DASHBOARD -->
+      <section class="gt-tab" id="view-dashboard" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="grid-4">
+          <div class="kpi warn"><div class="lbl">Open Returnable Challans</div><div class="val" id="kpi-chl-open">0</div><div class="sub">Challan v4 pending back</div></div>
+          <div class="kpi ok"><div class="lbl">Visitors Inside</div><div class="val" id="kpi-vis-in">0</div><div class="sub">Checked in today</div></div>
+          <div class="kpi"><div class="lbl">Vehicles Inside</div><div class="val" id="kpi-veh-in">0</div><div class="sub">Active inside gate</div></div>
+          <div class="kpi bad"><div class="lbl">Pending Store Passes</div><div class="val" id="kpi-store-pass">0</div><div class="sub">Returnable tool passes</div></div>
+        </div>
+
+        <div class="card">
+          <h2>Quick Gate Actions</h2>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-dash-qr">Smart QR Scanner</button>
+            <button type="button" class="btn btn-dark" id="btn-new-challan">+ New Challan v4</button>
+            <button type="button" class="btn" id="btn-daily-report">Print Daily Gate Report</button>
+            <button type="button" class="btn" id="btn-gate-backup">Backup Gate JSON</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Overdue Returnable Challans (<span id="ov-cnt">0</span>)</h3>
+            <div class="tbl-wrap"><table><thead><tr><th>Challan</th><th>Due</th><th>Action</th></tr></thead><tbody id="ov-tbody"></tbody></table></div>
+          </div>
+          <div class="card">
+            <h3>Inward Equipment TPI Alerts ≤30d (<span id="tpi-cnt">0</span>)</h3>
+            <div class="tbl-wrap"><table><thead><tr><th>Ref / Item</th><th>TPI Due</th><th>Status</th></tr></thead><tbody id="tpi-tbody"></tbody></table></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Pending Store Returnable Tool Gate Passes (Store &rarr; Gate &rarr; Store)</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Pass ID</th><th>Tool</th><th>Qty</th><th>Issued To</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="spass-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Recent Gate Activity</h3>
+          <div class="tbl-wrap"><table><thead><tr><th>Tag</th><th>Detail</th><th>Time</th></tr></thead><tbody id="recent-tbody"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- VISITORS -->
+      <section class="gt-tab hidden" id="view-visitors" style="display:flex;flex-direction:column;gap:14px;">
+        <form class="card" id="form-visitor" style="display:flex;flex-direction:column;gap:10px;">
+          <h2>Visitor Registration &amp; Gate Pass</h2>
+          <div class="grid-3">
+            <div class="fg"><label for="vis-name">Name *</label><input id="vis-name" required /></div>
+            <div class="fg"><label for="vis-phone">Phone *</label><input id="vis-phone" required /></div>
+            <div class="fg"><label for="vis-company">Company</label><input id="vis-company" /></div>
+            <div class="fg"><label for="vis-host">Meeting Host *</label><input id="vis-host" required /></div>
+            <div class="fg"><label for="vis-purpose">Purpose *</label><input id="vis-purpose" required /></div>
+            <div class="fg"><label for="vis-idproof">ID Proof No</label><input id="vis-idproof" /></div>
+          </div>
+          <div><button type="submit" class="btn btn-primary btn-sm">Issue Visitor Pass</button></div>
+        </form>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Pass No</th><th>Visitor</th><th>Company</th><th>Host</th><th>Purpose</th><th>In / Out</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="vis-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTRACTORS -->
+      <section class="gt-tab hidden" id="view-contractors" style="display:flex;flex-direction:column;gap:14px;">
+        <form class="card" id="form-contractor" style="display:flex;flex-direction:column;gap:10px;">
+          <h2>Contractor Registry</h2>
+          <div class="grid-4">
+            <div class="fg"><label for="con-name">Contractor Name *</label><input id="con-name" required /></div>
+            <div class="fg"><label for="con-contact">Supervisor</label><input id="con-contact" /></div>
+            <div class="fg"><label for="con-phone">Phone</label><input id="con-phone" /></div>
+            <div class="fg"><label for="con-wo">Work Order</label><input id="con-wo" /></div>
+            <div class="fg"><label for="con-scope">Scope</label><input id="con-scope" /></div>
+            <div class="fg"><label for="con-limit">Headcount Limit</label><input id="con-limit" type="number" min="1" value="20" /></div>
+            <div class="fg"><label for="con-valid">Valid Till</label><input id="con-valid" type="date" /></div>
+          </div>
+          <div><button type="submit" class="btn btn-primary btn-sm">Add Contractor</button></div>
+        </form>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Contractor</th><th>Supervisor</th><th>WO</th><th>Scope</th><th>Limit</th><th>Valid</th><th>Action</th></tr></thead>
+              <tbody id="con-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VEHICLES -->
+      <section class="gt-tab hidden" id="view-vehicles" style="display:flex;flex-direction:column;gap:14px;">
+        <form class="card" id="form-vehicle" style="display:flex;flex-direction:column;gap:10px;">
+          <h2>Vehicle &amp; Driver Log</h2>
+          <div class="grid-4">
+            <div class="fg"><label for="veh-no">Vehicle No *</label><input id="veh-no" required style="text-transform:uppercase;" placeholder="OD02XX1234" /></div>
+            <div class="fg"><label for="veh-type">Type</label><select id="veh-type"><option>Truck</option><option>Trailer</option><option>Crane</option><option>Pickup</option><option>Two-Wheeler</option><option>Car</option></select></div>
+            <div class="fg"><label for="veh-driver">Driver Name *</label><input id="veh-driver" required /></div>
+            <div class="fg"><label for="veh-phone">Phone</label><input id="veh-phone" /></div>
+            <div class="fg"><label for="veh-lic">License No</label><input id="veh-lic" /></div>
+            <div class="fg"><label for="veh-purpose">Purpose</label><input id="veh-purpose" /></div>
+          </div>
+          <div><button type="submit" class="btn btn-primary btn-sm">Check In Vehicle</button></div>
+        </form>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Vehicle</th><th>Type</th><th>Driver</th><th>Purpose</th><th>In / Out</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="veh-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MATERIAL INWARD -->
+      <section class="gt-tab hidden" id="view-inward" style="display:flex;flex-direction:column;gap:14px;">
+        <form class="card" id="form-inward" style="display:flex;flex-direction:column;gap:10px;">
+          <h2>Material &amp; Equipment Inward</h2>
+          <div class="grid-4">
+            <div class="fg"><label for="in-date">Date</label><input id="in-date" type="date" required /></div>
+            <div class="fg"><label for="in-cat">Category</label><select id="in-cat"><option>Tools</option><option>Equipment</option><option>Returnable</option><option>Consumables</option></select></div>
+            <div class="fg"><label for="in-from">Supplier / From *</label><input id="in-from" required /></div>
+            <div class="fg"><label for="in-veh">Vehicle No</label><input id="in-veh" style="text-transform:uppercase;" /></div>
+            <div class="fg"><label for="in-chl">Linked Returnable Challan</label><select id="in-chl"><option value="">None</option></select></div>
+            <div class="fg"><label for="in-desc">Item Description *</label><input id="in-desc" required /></div>
+            <div class="fg"><label for="in-qty">Qty *</label><input id="in-qty" type="number" step="0.01" min="0.01" required /></div>
+            <div class="fg"><label for="in-unit">Unit</label><select id="in-unit"><option>NOS</option><option>MTR</option><option>SET</option><option>KG</option><option>BOX</option></select></div>
+            <div class="fg"><label for="in-gross">Gross Wt (kg)</label><input id="in-gross" type="number" step="0.01" min="0" /></div>
+            <div class="fg"><label for="in-tare">Tare Wt (kg)</label><input id="in-tare" type="number" step="0.01" min="0" /></div>
+            <div class="fg"><label for="in-tpi">TPI Due Date</label><input id="in-tpi" type="date" /></div>
+            <div class="fg"><label for="in-photo">Gate Photo</label><input id="in-photo" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" /></div>
+          </div>
+          <div class="btn-row">
+            <span class="badge b-teal mono" id="in-net-preview">Net Wt: —</span>
+            <button type="submit" class="btn btn-primary btn-sm">Log Inward Entry</button>
+          </div>
+        </form>
+        <div class="card">
+          <div class="grid-2" style="margin-bottom:10px;">
+            <input type="search" id="in-filter-q" placeholder="Filter inward logs…" />
+            <select id="in-filter-cat"><option value="">All Categories</option><option>Tools</option><option>Equipment</option><option>Returnable</option><option>Consumables</option></select>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Ref</th><th>Date</th><th>From / Veh</th><th>Item</th><th>Qty</th><th>Net Wt</th><th>TPI / Photo</th></tr></thead>
+              <tbody id="in-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MATERIAL OUTWARD -->
+      <section class="gt-tab hidden" id="view-outward" style="display:flex;flex-direction:column;gap:14px;">
+        <form class="card" id="form-outward" style="display:flex;flex-direction:column;gap:10px;">
+          <h2>Material &amp; Equipment Outward</h2>
+          <div class="grid-4">
+            <div class="fg"><label for="out-date">Date</label><input id="out-date" type="date" required /></div>
+            <div class="fg"><label for="out-type">Type</label><select id="out-type"><option>Returnable</option><option>Non-Returnable</option><option>Consumables</option></select></div>
+            <div class="fg"><label for="out-to">Receiver / To *</label><input id="out-to" required /></div>
+            <div class="fg"><label for="out-veh">Vehicle No</label><input id="out-veh" style="text-transform:uppercase;" /></div>
+            <div class="fg"><label for="out-desc">Item Description *</label><input id="out-desc" required /></div>
+            <div class="fg"><label for="out-qty">Qty *</label><input id="out-qty" type="number" step="0.01" min="0.01" required /></div>
+            <div class="fg"><label for="out-unit">Unit</label><select id="out-unit"><option>NOS</option><option>MTR</option><option>SET</option><option>KG</option><option>BOX</option></select></div>
+            <div class="fg"><label for="out-due">Expected Return</label><input id="out-due" type="date" /></div>
+            <div class="fg"><label for="out-eway">E-Way Bill No</label><input id="out-eway" placeholder="12-digit E-Way" /></div>
+            <div class="fg"><label for="out-gross">Gross Wt (kg)</label><input id="out-gross" type="number" step="0.01" min="0" /></div>
+            <div class="fg"><label for="out-tare">Tare Wt (kg)</label><input id="out-tare" type="number" step="0.01" min="0" /></div>
+            <div class="fg"><label for="out-photo">Gate Photo</label><input id="out-photo" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" /></div>
+          </div>
+          <div class="btn-row">
+            <span class="badge b-teal mono" id="out-net-preview">Net Wt: —</span>
+            <button type="submit" class="btn btn-primary btn-sm">Log Outward Entry</button>
+          </div>
+        </form>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Ref</th><th>Date</th><th>To / Veh</th><th>Item</th><th>Qty</th><th>E-Way / Net Wt</th><th>Action</th></tr></thead>
+              <tbody id="out-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHALLAN v4 -->
+      <section class="gt-tab hidden" id="view-challans" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <h2 style="margin:0;">Returnable Material Challans (Locked v4 Design)</h2>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-chl-add">+ Create Challan v4</button>
+              <button type="button" class="btn btn-dark btn-sm" id="btn-chl-csv">Export CSV</button>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Challan No</th><th>Date / Due</th><th>Party / Veh</th><th>Type</th><th>Items</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="chl-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      BALSONS Heavy Lift &amp; Shift (BHLS) &bull; Main Gate Portal v2027 &bull; <a href="./docs/user-manual/index.html">User Manual (EN/HI)</a>
+    </footer>
+
+    <nav class="bottom-nav" aria-label="Mobile Gate nav">
+      <div class="bottom-nav-inner">
+        <button type="button" class="bnav-btn active" data-gt-tab="dashboard"><span>Home</span></button>
+        <button type="button" class="bnav-btn" data-gt-tab="inward"><span>In</span></button>
+        <button type="button" class="bnav-btn" id="btn-mob-qr"><span>QR</span></button>
+        <button type="button" class="bnav-btn" data-gt-tab="outward"><span>Out</span></button>
+        <button type="button" class="bnav-btn" data-gt-tab="challans"><span>Chl</span></button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MODAL: CREATE / EDIT CHALLAN v4 -->
+  <div class="modal-backdrop hidden" id="modal-challan">
+    <form class="modal" id="form-challan" style="max-width:780px;">
+      <div class="modal-hd"><h3 id="chl-modal-title">Create Material Challan v4</h3><button type="button" class="modal-close" data-close="modal-challan">&times;</button></div>
+      <div class="modal-bd">
+        <input type="hidden" id="chl-edit-no" />
+        <div class="grid-4">
+          <div class="fg"><label for="chl-type">Type</label><select id="chl-type"><option>Returnable</option><option>Non-Returnable</option></select></div>
+          <div class="fg"><label for="chl-date">Date</label><input id="chl-date" type="date" required /></div>
+          <div class="fg"><label for="chl-due">Expected Back</label><input id="chl-due" type="date" /></div>
+          <div class="fg"><label for="chl-veh">Vehicle No</label><input id="chl-veh" style="text-transform:uppercase;" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="fg"><label for="chl-party">Receiver / Party *</label><input id="chl-party" required /></div>
+          <div class="fg"><label for="chl-to-gst">Party GST</label><input id="chl-to-gst" /></div>
+        </div>
+        <div class="fg"><label for="chl-note">Remarks / Note</label><textarea id="chl-note" rows="2"></textarea></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>Line Items (Max 12 rows)</strong>
+          <button type="button" class="btn btn-sm" id="btn-chl-add-row">+ Add Row</button>
+        </div>
+        <div id="chl-items-wrap" style="display:flex;flex-direction:column;gap:6px;"></div>
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button type="button" class="btn" data-close="modal-challan">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Challan v4</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL: SMART UNIVERSAL QR SCANNER -->
+  <div class="modal-backdrop hidden" id="modal-qr">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-hd"><h3>Smart Universal QR Scanner</h3><button type="button" class="modal-close" id="btn-qr-close">&times;</button></div>
+      <div class="modal-bd">
+        <div id="qr-reader" class="qr-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-qr-start">Start Camera</button>
+          <button type="button" class="btn btn-sm" id="btn-qr-stop">Stop</button>
+          <label class="btn btn-sm" style="cursor:pointer;">Scan Photo<input type="file" id="qr-file" accept="image/*" class="hidden" /></label>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="qr-manual" placeholder="Paste ID / Challan / Tool code…" />
+          <button type="button" class="btn btn-dark btn-sm" id="btn-qr-go">Check</button>
+        </div>
+        <div id="qr-result" class="hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PHOTO VIEWER -->
+  <div class="modal-backdrop hidden" id="modal-photo">
+    <div class="modal" style="max-width:600px;">
+      <div class="modal-hd"><h3>Gate Photo</h3><button type="button" class="modal-close" data-close="modal-photo">&times;</button></div>
+      <div class="modal-bd"><img id="photo-viewer-img" alt="Gate Photo" style="width:100%;border-radius:8px;" /></div>
+    </div>
+  </div>
+
+  <div id="print-surface"></div>
+
+  <script src="./vendor/qrcode.min.js"></script>
+  <script src="./vendor/html5-qrcode.min.js"></script>
+  <script src="./js/core/config.js"></script>
+  <script src="./js/core/schema.js"></script>
+  <script src="./js/core/storage.js"></script>
+  <script src="./js/core/idgen.js"></script>
+  <script src="./js/core/csv.js"></script>
+  <script src="./js/core/auth.js"></script>
+  <script src="./js/core/sync.js"></script>
+  <script src="./js/core/qr.js"></script>
+  <script src="./js/core/vault.js"></script>
+  <script src="./js/modules/bridge.js"></script>
+  <script src="./js/modules/gate.js"></script>
+</body>
+</html>

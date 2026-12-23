@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BALSONS v2027 — HD Illustrated User Manual (English / हिन्दी)</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png" />
+  <style>
+    :root { --teal: #003B47; --cyan: #0396AF; --aqua: #ECFAFC; --border: #cbd5e1; --text: #0f172a; --muted: #475569; --red: #b91c1c; }
+    @page { size: A4 portrait; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: var(--text); background: #f1f5f9; line-height: 1.5; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: var(--teal); color: #fff; padding: 12px 18px; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+    .topbar-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { height: 34px; background: #fff; border-radius: 5px; padding: 2px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn { border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 12.5px; cursor: pointer; text-decoration: none; }
+    .btn.active, .btn-primary { background: var(--cyan); border-color: var(--cyan); }
+    input.search { padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); font-size: 13px; width: 210px; }
+    .wrap { max-width: 1100px; margin: 18px auto; padding: 0 16px 40px; display: flex; flex-direction: column; gap: 18px; }
+    .toc, .chapter { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(15,23,42,.04); }
+    .toc h2, .chapter h2 { margin: 0 0 8px; color: var(--teal); font-size: 20px; }
+    .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; }
+    .toc-grid a { display: block; padding: 8px 10px; border-radius: 8px; background: var(--aqua); color: var(--teal); text-decoration: none; font-weight: 700; font-size: 12.5px; border: 1px solid #bae6fd; }
+    .shot { width: 100%; border: 1.5px solid var(--border); border-radius: 10px; margin: 12px 0; display: block; background: #fff; }
+    .steps { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+    .steps li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; background: #f8fcfd; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13.5px; }
+    .pin { width: 24px; height: 24px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; font-size: 12.5px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .tip { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #fef3c7; border: 1px solid #f59e0b; color: #78350f; font-size: 13px; }
+    .quick-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+    .qcard { border: 1.5px solid var(--cyan); border-radius: 10px; padding: 12px; background: var(--aqua); text-decoration: none; color: var(--teal); font-weight: 800; }
+    .lang-hi { display: none; }
+    body.hi .lang-en { display: none; }
+    body.hi .lang-hi { display: block; }
+    body.hi span.lang-hi { display: inline; }
+    body.hi span.lang-en { display: none; }
+    .hidden { display: none !important; }
+    .chapter { break-inside: avoid; page-break-inside: avoid; }
+    @media print {
+      body { background: #fff; }
+      .topbar { position: static; background: #003B47 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .controls { display: none !important; }
+      .chapter { box-shadow: none; border-width: 1.5px; margin-bottom: 14px; }
+      .wrap { margin: 10px auto; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="../../assets/logo.png" alt="BALSONS" />
+        <div>
+          <div style="font-size:17px;font-weight:900;">BALSONS v2027 — <span class="lang-en">Illustrated User Manual</span><span class="lang-hi">सचित्र उपयोगकर्ता पुस्तिका</span></div>
+          <div style="font-size:11.5px;color:#b8ecf4;">BHLS &bull; JTRWF Project &bull; Offline HD Edition (English &amp; हिन्दी)</div>
+        </div>
+      </div>
+      <div class="controls">
+        <input class="search" id="um-search" type="search" placeholder="Search / खोजें…" />
+        <button class="btn active" id="btn-en" type="button">English</button>
+        <button class="btn" id="btn-hi" type="button">हिन्दी</button>
+        <button class="btn btn-primary" type="button" onclick="window.print()">Print / Save PDF</button>
+        <a class="btn" href="../../index.html">&larr; Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="toc">
+      <h2>
+        <span class="lang-en">Quick Contents &amp; Laminated Pocket Cards</span>
+        <span class="lang-hi">त्वरित विषय-सूची और पॉकेट गाइड कार्ड</span>
+      </h2>
+      <div class="toc-grid">
+        <a href="#ch1"><span class="lang-en">Ch 1 · Getting Started</span><span class="lang-hi">अध्याय 1 · शुरुआत और लॉगिन</span></a>
+        <a href="#ch2"><span class="lang-en">Ch 2 · Admin Command</span><span class="lang-hi">अध्याय 2 · एडमिन कमांड</span></a>
+        <a href="#ch3"><span class="lang-en">Ch 3 · HR &amp; Payroll</span><span class="lang-hi">अध्याय 3 · एचआर और वेतन</span></a>
+        <a href="#ch4"><span class="lang-en">Ch 4 · Public Worker Pages</span><span class="lang-hi">अध्याय 4 · कर्मचारी सार्वजनिक पेज</span></a>
+        <a href="#ch5"><span class="lang-en">Ch 5 · Main Gate &amp; Challan</span><span class="lang-hi">अध्याय 5 · मुख्य गेट व चालान v4</span></a>
+        <a href="#ch6"><span class="lang-en">Ch 6 · Store &amp; RFQ</span><span class="lang-hi">अध्याय 6 · स्टोर व RFQ</span></a>
+        <a href="#ch7"><span class="lang-en">Ch 7 · Control Dock &amp; Bridge</span><span class="lang-hi">अध्याय 7 · कंट्रोल डॉक व ब्रिज</span></a>
+        <a href="#ch8"><span class="lang-en">Ch 8 · Troubleshooting</span><span class="lang-hi">अध्याय 8 · समस्या समाधान</span></a>
+      </div>
+      <div class="quick-row">
+        <a class="qcard" href="./quick-cards/gate-guard-card.html">🪪 Gate Guard Card (EN/हिन्दी)</a>
+        <a class="qcard" href="./quick-cards/storekeeper-card.html">🧰 Storekeeper Card (EN/हिन्दी)</a>
+        <a class="qcard" href="./quick-cards/hr-assistant-card.html">📋 HR Assistant Card (EN/हिन्दी)</a>
+      </div>
+    </section>
+
+    <!-- CH 1 -->
+    <section class="chapter" id="ch1">
+      <h2><span class="lang-en">Chapter 1 · Getting Started, 6-Digit PIN &amp; PWA Install</span><span class="lang-hi">अध्याय 1 · शुरुआत, 6-अंकीय PIN और ऐप इंस्टॉल</span></h2>
+      <img class="shot" src="./screenshots/ch1-login.svg" alt="Login Screen Walkthrough" />
+      <ul class="steps">
+        <li><span class="pin">1</span><div><span class="lang-en"><strong>Username:</strong> Type your assigned department username (1 seat per department: Admin, HR, Gate, Store).</span><span class="lang-hi"><strong>यूज़रनेम:</strong> अपना विभाग यूज़रनेम लिखें (प्रत्येक विभाग में 1 यूज़र: Admin, HR, Gate, Store)।</span></div></li>
+        <li><span class="pin">2</span><div><span class="lang-en"><strong>6-Digit PIN Keypad:</strong> Enter all 6 digits. 4-digit PINs are strictly rejected. It auto-submits on the 6th digit.</span><span class="lang-hi"><strong>6-अंकीय PIN कीपैड:</strong> पूरे 6 अंक दर्ज करें। 4-अंकीय PIN स्वीकार नहीं होगा।</span></div></li>
+        <li><span class="pin">3</span><div><span class="lang-en"><strong>Connect New Phone:</strong> On a new guard/HR/store device, tap <em>Connect to Existing Server</em> and paste the Admin DB <code>https://</code> URL.</span><span class="lang-hi"><strong>नया फोन जोड़ें:</strong> नए फोन पर <em>Connect to Existing Server</em> दबाकर Admin DB का <code>https://</code> लिंक डालें।</span></div></li>
+        <li><span class="pin">4</span><div><span class="lang-en"><strong>Install Offline App:</strong> On Android Chrome tap Menu &rarr; <em>Install app</em>. Works fully offline and syncs later.</span><span class="lang-hi"><strong>ऑफलाइन ऐप इंस्टॉल करें:</strong> Android Chrome में Menu &rarr; <em>Install app</em> दबाएं। बिना इंटरनेट के भी काम करता है।</span></div></li>
+      </ul>
+      <div class="tip"><span class="lang-en"><strong>Security Tip:</strong> 5 wrong PIN attempts lock the account for 30 seconds. Always tap <strong>Lock</strong> when stepping away.</span><span class="lang-hi"><strong>सुरक्षा सुझाव:</strong> 5 बार गलत PIN डालने पर खाता 30 सेकंड के लिए लॉक हो जाता है। काम खत्म होने पर <strong>Lock</strong> दबाएं।</span></div>
+    </section>
+
+    <!-- CH 2 -->
+    <section class="chapter" id="ch2">
+      <h2><span class="lang-en">Chapter 2 · Admin Command Center &amp; 4-Seat User Manager</span><span class="lang-hi">अध्याय 2 · एडमिन कमांड सेंटर व यूज़र प्रबंधन</span></h2>
+      <img class="shot" src="./screenshots/ch2-admin.svg" alt="Admin Command Center Walkthrough" />
+      <ul class="steps">
+        <li><span class="pin">1</span><div><span class="lang-en"><strong>Unified Expiry Radar:</strong> Shows expired, &le;7d, &le;15d, and &le;30d alerts across HR, Gate, and Store in one place.</span><span class="lang-hi"><strong>एक्सपायरी रडार:</strong> HR, Gate और Store की समाप्त होने वाली सभी तारीखें एक ही जगह देखें।</span></div></li>
+        <li><span class="pin">2</span><div><span class="lang-en"><strong>360° Search &amp; Printable Dossier:</strong> Search any Employee ID, Tool SKU, or Challan No to open and print its full history.</span><span class="lang-hi"><strong>360° खोज और प्रिंट:</strong> किसी भी कर्मचारी ID, टूल कोड या चालान नंबर की पूरी जानकारी तुरंत देखें व प्रिंट करें।</span></div></li>
+        <li><span class="pin">3</span><div><span class="lang-en"><strong>4 Single-Seat Accounts:</strong> Admin creates/resets usernames and 6-digit PINs for HR, Gate, and Store inside <em>Users &amp; Security</em>.</span><span class="lang-hi"><strong>4 विभागीय खाते:</strong> <em>Users &amp; Security</em> में जाकर HR, Gate और Store का यूज़रनेम और 6-अंकीय PIN सेट/रीसेट करें।</span></div></li>
+        <li><span class="pin">4</span><div><span class="lang-en"><strong>Setup 4 Fresh Vaults &amp; Backup:</strong> Run <em>Setup 4 Fresh Vaults</em> once, copy exact folder IDs to Script Properties, and download backups (sync tokens are omitted safely).</span><span class="lang-hi"><strong>नए Google Drive Vault और बैकअप:</strong> <em>Setup 4 Fresh Vaults</em> चलाएं और बैकअप JSON सुरक्षित रखें (सीक्रेट टोकन बैकअप में नहीं जाते)।</span></div></li>
+      </ul>
+    </section>
+
+    <!-- CH 3 -->
+    <section class="chapter" id="ch3">
+      <h2><span class="lang-en">Chapter 3 · HR Manager Portal (Monthly, Daily &amp; Contract)</span><span class="lang-hi">अध्याय 3 · एचआर पोर्टल (मासिक, दैनिक व कॉन्ट्रैक्ट कर्मचारी)</span></h2>
+      <img class="shot" src="./screenshots/ch3-hr.svg" alt="HR Portal Walkthrough" />
+      <ul class="steps">
+        <li><span class="pin">1</span><div><span class="lang-en"><strong>3 Payroll / Billing Sub-Tabs:</strong> Switch between <em>Monthly Basis</em> (EPF 15k/25k cap, ESI &le;21k, PT ₹200), <em>Daily Wages</em> (D1–D31 cash advances), and the dedicated <em>Contract Employee</em> tab.</span><span class="lang-hi"><strong>3 वेतन/बिलिंग टैब:</strong> <em>Monthly Basis</em>, <em>Daily Wages</em> (D1–D31 एडवांस), और अलग <em>Contract Employee</em> टैब का उपयोग करें।</span></div></li>
+        <li><span class="pin">2</span><div><span class="lang-en"><strong>Lock Payroll Month:</strong> Lock approved months with your 6-digit PIN; locks persist safely across reloads and cloud sync.</span><span class="lang-hi"><strong>वेतन माह लॉक करें:</strong> महीना पूरा होने पर 6-अंकीय PIN से लॉक करें; रीलोड के बाद भी लॉक सुरक्षित रहता है।</span></div></li>
+        <li><span class="pin">3</span><div><span class="lang-en"><strong>Publish Sanitized Roster &rarr; Gate:</strong> Sends only ID, Name, Dept, Status, and ID Expiry to Gate (zero salary, Aadhaar, or bank details).</span><span class="lang-hi"><strong>गेट रोस्टर भेजें:</strong> <em>Publish &rarr; Gate</em> से केवल ID, नाम और स्टेटस जाता है (सैलरी या आधार नहीं)।</span></div></li>
+        <li><span class="pin">4</span><div><span class="lang-en"><strong>62×96mm ID Cards &amp; HOLD_EXIT:</strong> Print ID cards with QR verification codes at 100% scale. Clear any red <code>HOLD_EXIT</code> badge from Store before marking an employee EXITED.</span><span class="lang-hi"><strong>62×96mm पहचान पत्र व HOLD_EXIT:</strong> QR सहित ID कार्ड 100% स्केल पर प्रिंट करें। लाल <code>HOLD_EXIT</code> हटने तक कर्मचारी को रिलीव न करें।</span></div></li>
+      </ul>
+    </section>
+
+    <!-- CH 4 -->
+    <section class="chapter" id="ch4">
+      <h2><span class="lang-en">Chapter 4 · Public Worker Pages (No PIN Required)</span><span class="lang-hi">अध्याय 4 · सार्वजनिक कर्मचारी पेज (बिना PIN)</span></h2>
+      <img class="shot" src="./screenshots/ch4-public.svg" alt="Public Worker Pages Walkthrough" />
+      <ul class="steps">
+        <li><span class="pin">1</span><div><span class="lang-en"><strong>10 Languages:</strong> Workers open <code>hr-register.html</code> on their phone and select English, हिन्दी, मराठी, ଓଡ଼ିଆ, বাংলা, etc.</span><span class="lang-hi"><strong>10 भाषाएं:</strong> नए कर्मचारी फोन पर <code>hr-register.html</code> खोलकर अपनी भाषा चुन सकते हैं।</span></div></li>
+        <li><span class="pin">2</span><div><span class="lang-en"><strong>Photo &amp; Documents:</strong> Capture selfie photo + attach Aadhaar/PAN/Bank/Cert files (JPEG/PNG/WebP/PDF).</span><span class="lang-hi"><strong>फोटो और दस्तावेज़:</strong> सेल्फी फोटो लें और आधार, पैन, बैंक व सर्टिफिकेट अपलोड करें।</span></div></li>
+        <li><span class="pin">3</span><div><span class="lang-en"><strong>Offline Queue:</strong> Even without signal, submissions queue safely and upload when online.</span><span class="lang-hi"><strong>ऑफलाइन सबमिशन:</strong> नेटवर्क न होने पर भी फॉर्म सुरक्षित सेव रहता है और इंटरनेट आते ही भेज दिया जाता है।</span></div></li>
+        <li><span class="pin">4</span><div><span class="lang-en"><strong>Zero-PII Verify Card:</strong> Scanning any ID card QR opens <code>hr-verify.html</code> showing only active status, dept, blood group, and safety clearance.</span><span class="lang-hi"><strong>सुरक्षित QR जांच:</strong> QR स्कैन करने पर <code>hr-verify.html</code> केवल स्थिति, विभाग और ब्लड ग्रुप दिखाता है (कोई निजी जानकारी नहीं)।</span></div></li>
+      </ul>
+    </section>
+
+    <!-- CH 5 -->
+    <section class="chapter" id="ch5">
+      <h2><span class="lang-en">Chapter 5 · Main Gate Portal &amp; Returnable Challan v4</span><span class="lang-hi">अध्याय 5 · मुख्य गेट पोर्टल और वापसी चालान v4</span></h2>
+      <img class="shot" src="./screenshots/ch5-gate.svg" alt="Main Gate Portal Walkthrough" />
+      <ul class="steps">
+        <li><span class="pin">1</span><div><span class="lang-en"><strong>Safe GUARD Mode:</strong> Opens in Guard mode by default. Unlock Admin editing with your 6-digit PIN only when needed.</span><span class="lang-hi"><strong>सुरक्षित GUARD मोड:</strong> हमेशा गार्ड मोड में खुलता है। एडिट/डिलीट के लिए 6-अंकीय PIN आवश्यक है।</span></div></li>
+        <li><span class="pin">2</span><div><span class="lang-en"><strong>Smart QR Router:</strong> Scanning a worker QR verifies their pass; scanning a tool SKU checks Store Gate Passes; scanning a Challan opens Challan v4.</span><span class="lang-hi"><strong>स्मार्ट QR स्कैनर:</strong> कर्मचारी, टूल और चालान QR को अपने आप सही टैब में खोलता है।</span></div></li>
+        <li><span class="pin">3</span><div><span class="lang-en"><strong>Challan v4 (Tilted Red Stamp):</strong> FY-aware numbering (<code>BHLS-CHL-26-27-0001</code>), 12 fixed rows, exact-match <code>Rec Back</code> auto-credit with ambiguity warning, and 1-tap <code>WA Remind</code> for overdue returns.</span><span class="lang-hi"><strong>चालान v4 (लाल मोहर):</strong> 12 फिक्स लाइनें, ऑटो-मैचिंग वापसी और देरी होने पर <code>WA Remind</code>।</span></div></li>
+        <li><span class="pin">4</span><div><span class="lang-en"><strong>Close Store Tool Passes:</strong> When a returnable Store tool comes back, click <em>Mark Returned</em> to notify Store immediately.</span><span class="lang-hi"><strong>स्टोर पास बंद करें:</strong> टूल वापस आने पर <em>Mark Returned</em> दबाएं ताकि स्टोर को तुरंत सूचना मिले।</span></div></li>
+      </ul>
+    </section>
+
+    <!-- CH 6 -->
+    <section class="chapter" id="ch6">
+      <h2><span class="lang-en">Chapter 6 · Store Portal v2027 (261 SKUs, Safety Lock &amp; RFQ)</span><span class="lang-hi">अध्याय 6 · स्टोर पोर्टल (261 SKU, सेफ्टी लॉक व RFQ)</span></h2>
+      <img class="shot" src="./screenshots/ch6-store.svg" alt="Store Portal Walkthrough" />
+      <ul class="steps">
+        <li><span class="pin">1</span><div><span class="lang-en"><strong>261 Editable SKUs:</strong> All tools are inline/modal editable, including amber <code>TBD</code> quantities (<code>HF-010</code>, <code>HF-079</code>). Switch to <em>PROCUREMENT</em> mode for read-only stock with RFQ editing.</span><span class="lang-hi"><strong>261 एडिटेबल टूल:</strong> सभी टूल (और <code>HF-010</code>/<code>HF-079</code> की TBD मात्रा) सीधे एडिट करें।</span></div></li>
+        <li><span class="pin">2</span><div><span class="lang-en"><strong>Safety Lock:</strong> Blocks issuing tools with expired TPI/Calibration or to <code>EXITED</code> employees unless Admin explicitly overrides.</span><span class="lang-hi"><strong>सेफ्टी लॉक:</strong> एक्सपायर TPI/Calibration वाले टूल या <code>EXITED</code> कर्मचारी को टूल जारी करना रोकता है।</span></div></li>
+        <li><span class="pin">3</span><div><span class="lang-en"><strong>Issue &amp; HOLD_EXIT:</strong> Use 1-click Crew Kits, capture signature on screen, and auto-publish <code>HOLD_EXIT</code> to HR. Returning the tool clears the hold.</span><span class="lang-hi"><strong>टूल जारी करें और HOLD_EXIT:</strong> क्रू किट और डिजिटल हस्ताक्षर से टूल जारी करें; वापसी पर HR होल्ड अपने आप हटता है।</span></div></li>
+        <li><span class="pin">4</span><div><span class="lang-en"><strong>Rental 70% Rule, RFQ PDF &amp; HSE:</strong> Flags <code>BUY_NOW</code> when accrued rent reaches 70% of L1 price. Enter Vendor A/B/C quotes (60 rows/page) and print GST 18% RFQ PDF or QR stickers.</span><span class="lang-hi"><strong>किराया 70% नियम व RFQ PDF:</strong> किराया 70% होने पर <code>BUY_NOW</code> चेतावनी। 3-वेंडर GST 18% RFQ PDF और QR स्टिकर प्रिंट करें।</span></div></li>
+      </ul>
+    </section>
+
+    <!-- CH 7 -->
+    <section class="chapter" id="ch7">
+      <h2><span class="lang-en">Chapter 7 · Shared Floating Control Dock &amp; Bridge</span><span class="lang-hi">अध्याय 7 · कंट्रोल डॉक और क्रॉस-पोर्टल ब्रिज</span></h2>
+      <img class="shot" src="./screenshots/ch7-dock.svg" alt="Control Dock Walkthrough" />
+      <ul class="steps">
+        <li><span class="pin">1</span><div><span class="lang-en"><strong>Online Dot &amp; Queue Flush:</strong> Green = Online, Red = Offline. Tap <em>Queue: X</em> anytime to send saved offline entries.</span><span class="lang-hi"><strong>ऑनलाइन डॉट व क्यू:</strong> हरा = ऑनलाइन, लाल = ऑफलाइन। <em>Queue</em> दबाकर सेव किया डेटा तुरंत सिंक करें।</span></div></li>
+        <li><span class="pin">2</span><div><span class="lang-en"><strong>Universal QR &amp; Drive Upload:</strong> Look up any QR or compress &amp; upload camera photos/PDFs directly to Google Drive Vaults.</span><span class="lang-hi"><strong>QR खोज व ड्राइव अपलोड:</strong> किसी भी QR को जांचें या फोटो/PDF सीधे Google Drive Vault में अपलोड करें।</span></div></li>
+        <li><span class="pin">3</span><div><span class="lang-en"><strong>Digital Sign-Off Pad:</strong> Capture quick signatures on tablet/phone and download PNG receipts.</span><span class="lang-hi"><strong>डिजिटल हस्ताक्षर पैड:</strong> फोन या टैबलेट पर हस्ताक्षर लेकर PNG रसीद सेव करें।</span></div></li>
+        <li><span class="pin">4</span><div><span class="lang-en"><strong>Bridge &amp; Lock:</strong> Push/Pull authorized channels (<code>HR&rarr;Gate</code>, <code>Store&harr;Gate</code>, <code>Store&rarr;HR</code>) and click <strong>Lock</strong> to revoke your server session cleanly.</span><span class="lang-hi"><strong>ब्रिज और लॉक:</strong> विभागों के बीच सुरक्षित डेटा सिंक करें और काम के बाद <strong>Lock</strong> दबाएं।</span></div></li>
+      </ul>
+    </section>
+
+    <!-- CH 8 -->
+    <section class="chapter" id="ch8">
+      <h2><span class="lang-en">Chapter 8 · Troubleshooting &amp; FAQs</span><span class="lang-hi">अध्याय 8 · समस्या समाधान और अक्सर पूछे जाने वाले प्रश्न</span></h2>
+      <img class="shot" src="./screenshots/ch8-troubleshoot.svg" alt="Troubleshooting Guide" />
+      <ul class="steps">
+        <li><span class="pin">1</span><div><span class="lang-en"><strong>Camera Blocked:</strong> Tap the lock icon beside the browser URL &rarr; Permissions &rarr; Camera &rarr; <em>Allow</em>. Use <em>Scan Photo</em> if camera is unavailable.</span><span class="lang-hi"><strong>कैमरा ब्लॉक है:</strong> ब्राउज़र URL के पास लॉक आइकन &rarr; Camera &rarr; <em>Allow</em> करें।</span></div></li>
+        <li><span class="pin">2</span><div><span class="lang-en"><strong>No Internet:</strong> Keep working normally. All syncs and uploads wait in <em>Queue</em> and flush automatically when connected.</span><span class="lang-hi"><strong>इंटरनेट नहीं है:</strong> काम न रोकें। डेटा <em>Queue</em> में सुरक्षित रहता है और नेटवर्क आते ही सिंक हो जाता है।</span></div></li>
+        <li><span class="pin">3</span><div><span class="lang-en"><strong>Forgotten 6-Digit PIN:</strong> Contact Admin to reset your department seat inside <em>Admin &rarr; Users &amp; Security</em>.</span><span class="lang-hi"><strong>PIN भूल गए:</strong> Admin से संपर्क करें; वे <em>Users &amp; Security</em> से नया 6-अंकीय PIN सेट करेंगे।</span></div></li>
+        <li><span class="pin">4</span><div><span class="lang-en"><strong>Exact Print Scale (ID Cards / Challan / RFQ):</strong> Always print at <strong>Scale: 100%</strong>, <strong>Headers &amp; Footers: OFF</strong>, and <strong>Background Graphics: ON</strong>.</span><span class="lang-hi"><strong>सही प्रिंट सेटिंग:</strong> <strong>Scale: 100%</strong>, <strong>Headers &amp; Footers: बंद</strong>, और <strong>Background Graphics: चालू</strong> रखें।</span></div></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var btnEn = document.getElementById('btn-en');
+      var btnHi = document.getElementById('btn-hi');
+      var search = document.getElementById('um-search');
+
+      function setLang(lang) {
+        var isHi = lang === 'hi';
+        document.body.classList.toggle('hi', isHi);
+        document.documentElement.lang = isHi ? 'hi' : 'en';
+        btnEn.classList.toggle('active', !isHi);
+        btnHi.classList.toggle('active', isHi);
+        try { localStorage.setItem('balsons_v27_manual_lang', lang); } catch (e) {}
+      }
+
+      btnEn.addEventListener('click', function () { setLang('en'); });
+      btnHi.addEventListener('click', function () { setLang('hi'); });
+
+      var qParam = new URLSearchParams(window.location.search).get('lang');
+      var saved = '';
+      try { saved = localStorage.getItem('balsons_v27_manual_lang') || ''; } catch (e) {}
+      if (qParam === 'hi' || (!qParam && saved === 'hi')) setLang('hi');
+
+      search.addEventListener('input', function () {
+        var q = search.value.trim().toLowerCase();
+        document.querySelectorAll('.chapter').forEach(function (ch) {
+          ch.classList.toggle('hidden', !!q && ch.textContent.toLowerCase().indexOf(q) === -1);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

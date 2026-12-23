@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#003B47" />
+  <title>BALSONS Enterprise Command Portal v2027 — Sign In</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <script src="./js/core/pwa.js"></script>
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/app.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: linear-gradient(155deg, #002932 0%, #003B47 48%, #026e81 100%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border-radius: 18px;
+      box-shadow: var(--sh-lg);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .login-head { text-align: center; }
+    .login-head img { height: 48px; width: auto; margin: 0 auto 8px; }
+    .login-head h1 { margin: 0; font-size: 18px; font-weight: 800; color: var(--bhls-teal); }
+    .login-head p { margin: 3px 0 0; font-size: 11.5px; color: var(--text-muted); }
+    .pin-dots { display: flex; justify-content: center; gap: 10px; padding: 6px 0; }
+    .pin-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid var(--bhls-teal); background: transparent;
+      transition: background 0.12s ease, transform 0.12s ease;
+    }
+    .pin-dot.filled { background: var(--bhls-cyan); border-color: var(--bhls-cyan); transform: scale(1.1); }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .key-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--bhls-teal);
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      padding: 13px 0;
+      border-radius: var(--r-md);
+      cursor: pointer;
+    }
+    .key-btn:hover { background: var(--bhls-aqua); border-color: var(--bhls-cyan); }
+    .key-btn:active { transform: scale(0.97); }
+    .key-btn.action { font-family: var(--font-sans); font-size: 12.5px; background: #edf2f4; }
+    .err-msg { min-height: 18px; text-align: center; font-size: 12px; font-weight: 700; color: var(--bhls-crimson); }
+    .login-links {
+      display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 11.5px; padding-top: 8px; border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <main class="login-card" role="main">
+    <div class="login-head">
+      <img src="./assets/logo.png" alt="BALSONS Heavy Lift &amp; Shift" />
+      <h1>BALSONS Command Portal</h1>
+      <p>JTRWF Project &bull; Version 2027 &bull; Username + 6-Digit PIN</p>
+    </div>
+
+    <!-- Resume existing valid session -->
+    <section id="sec-resume" class="callout hidden">
+      <div style="font-weight:800;margin-bottom:6px;">Active session detected</div>
+      <div id="resume-info" style="font-size:12px;margin-bottom:10px;"></div>
+      <div class="btn-row">
+        <a id="btn-resume-go" class="btn btn-primary" href="./admin.html">Continue to Portal</a>
+        <button type="button" id="btn-resume-lock" class="btn btn-sm">Lock &amp; Switch User</button>
+      </div>
+    </section>
+
+    <!-- First-Run Admin Setup Wizard (Zero Hardcoded Default PINs) -->
+    <form id="sec-setup" class="hidden" style="display:flex;flex-direction:column;gap:10px;" autocomplete="off">
+      <div class="callout warn">
+        <strong>First-Time Setup:</strong> No Admin seat exists yet. Create your Admin <strong>Username</strong> and <strong>6-Digit PIN</strong> below (4-digit PINs are rejected).
+      </div>
+      <div class="fg">
+        <label for="setup-user">Admin Username</label>
+        <input id="setup-user" type="text" required minlength="3" maxlength="32" placeholder="e.g. bhls.admin" />
+      </div>
+      <div class="fg">
+        <label for="setup-name">Display Name</label>
+        <input id="setup-name" type="text" placeholder="e.g. Project Director" value="Admin" />
+      </div>
+      <div class="fg">
+        <label for="setup-pin">6-Digit Admin PIN</label>
+        <input id="setup-pin" type="password" inputmode="numeric" required maxlength="6" pattern="\d{6}" placeholder="6 digits (0-9)" />
+      </div>
+      <div class="fg">
+        <label for="setup-pin2">Confirm 6-Digit PIN</label>
+        <input id="setup-pin2" type="password" inputmode="numeric" required maxlength="6" pattern="\d{6}" placeholder="Re-enter 6 digits" />
+      </div>
+      <div id="setup-err" class="err-msg"></div>
+      <button type="submit" class="btn btn-primary">Initialize Admin Account</button>
+      <div style="text-align:center;padding-top:6px;border-top:1px solid var(--border);font-size:11.5px;">
+        <button type="button" class="btn btn-sm" id="btn-connect-existing">Already set up on server? Connect Device</button>
+      </div>
+    </form>
+
+    <!-- Multi-Device Connect Form (links a new Guard/HR/Store phone to Admin Apps Script) -->
+    <form id="sec-connect" class="hidden" style="display:flex;flex-direction:column;gap:10px;" autocomplete="off">
+      <div class="callout">
+        <strong>Connect New Device:</strong> Paste the <strong>Admin Master DB</strong> <code>https://</code> Web App URL once to sign in with your Username + 6-Digit PIN.
+      </div>
+      <div class="fg">
+        <label for="connect-url">Admin Master DB Web App URL</label>
+        <input id="connect-url" type="url" required placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <div id="connect-err" class="err-msg"></div>
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary">Save &amp; Go to Sign In</button>
+        <button type="button" class="btn btn-sm" id="btn-connect-back">Back</button>
+      </div>
+    </form>
+
+    <!-- Standard Login Form (Username + 6-Digit PIN) -->
+    <form id="sec-login" class="hidden" style="display:flex;flex-direction:column;gap:10px;" autocomplete="off">
+      <div class="fg">
+        <label for="login-user">Username</label>
+        <input id="login-user" type="text" required minlength="3" maxlength="32" placeholder="Enter your assigned username" autocomplete="username" />
+      </div>
+      <div class="pin-dots" id="pin-dots" aria-label="6-digit PIN progress">
+        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+      </div>
+      <div id="login-err" class="err-msg" role="alert"></div>
+      <div class="keypad" id="keypad">
+        <button type="button" class="key-btn" data-k="1">1</button>
+        <button type="button" class="key-btn" data-k="2">2</button>
+        <button type="button" class="key-btn" data-k="3">3</button>
+        <button type="button" class="key-btn" data-k="4">4</button>
+        <button type="button" class="key-btn" data-k="5">5</button>
+        <button type="button" class="key-btn" data-k="6">6</button>
+        <button type="button" class="key-btn" data-k="7">7</button>
+        <button type="button" class="key-btn" data-k="8">8</button>
+        <button type="button" class="key-btn" data-k="9">9</button>
+        <button type="button" class="key-btn action" data-k="C">Clear</button>
+        <button type="button" class="key-btn" data-k="0">0</button>
+        <button type="button" class="key-btn action" data-k="B">⌫</button>
+      </div>
+      <button type="submit" class="btn btn-dark" id="btn-login-submit">Sign In</button>
+      <div id="auth-mode-note" style="text-align:center;font-size:11px;color:var(--text-subtle);"></div>
+    </form>
+
+    <div class="login-links">
+      <a href="./hr-register.html">Worker Self-Registration</a>
+      <a href="./docs/user-manual/index.html">User Manual (EN/HI)</a>
+    </div>
+  </main>
+
+  <script src="./js/core/config.js"></script>
+  <script src="./js/core/schema.js"></script>
+  <script src="./js/core/storage.js"></script>
+  <script src="./js/core/auth.js"></script>
+  <script src="./js/core/sync.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var cfg = window.BHLS.config;
+      var schema = window.BHLS.schema;
+      var storage = window.BHLS.storage;
+      var auth = window.BHLS.auth.createAuthService(storage);
+      var sync = window.BHLS.sync.createSyncClient({ store: storage });
+      var pinBuf = '';
+      var busy = false;
+
+      function $(id) { return document.getElementById(id); }
+      function renderDots() {
+        document.querySelectorAll('#pin-dots .pin-dot').forEach(function (d, idx) {
+          d.classList.toggle('filled', idx < pinBuf.length);
+        });
+      }
+
+      function getAdminEndpoint() {
+        var c = storage.get(cfg.STORAGE_KEYS.config, {}) || {};
+        return (c.endpoints && c.endpoints.admin) ? String(c.endpoints.admin).trim() : '';
+      }
+
+      function redirectForRole(role) {
+        var dest = cfg.PORTAL_ROUTES[role] || './admin.html';
+        window.location.href = dest;
+      }
+
+      function showLoginView() {
+        $('sec-setup').classList.add('hidden');
+        $('sec-connect').classList.add('hidden');
+        $('sec-login').classList.remove('hidden');
+        var ep = getAdminEndpoint();
+        $('auth-mode-note').textContent = ep
+          ? 'Server-verified login enabled (falls back offline only if configured).'
+          : 'Local device verification (link Admin Apps Script URL after login for server auth).';
+        setTimeout(function () { $('login-user').focus(); }, 60);
+      }
+
+      function showSetupView() {
+        $('sec-login').classList.add('hidden');
+        $('sec-connect').classList.add('hidden');
+        $('sec-setup').classList.remove('hidden');
+        setTimeout(function () { $('setup-user').focus(); }, 60);
+      }
+
+      // Multi-device connect handlers (prevents Guard/HR/Store new phones from seeing Admin Setup)
+      $('btn-connect-existing').addEventListener('click', function () {
+        $('sec-setup').classList.add('hidden');
+        $('sec-connect').classList.remove('hidden');
+        $('connect-err').textContent = '';
+        setTimeout(function () { $('connect-url').focus(); }, 60);
+      });
+      $('btn-connect-back').addEventListener('click', function () {
+        $('sec-connect').classList.add('hidden');
+        showSetupView();
+      });
+      $('sec-connect').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var url = $('connect-url').value.trim();
+        if (!/^https:\/\/[^\s]+$/i.test(url)) {
+          $('connect-err').textContent = 'Enter a valid https:// Apps Script Web App URL.';
+          return;
+        }
+        var c = storage.get(cfg.STORAGE_KEYS.config, {
+          endpoints: { admin: '', hr: '', gate: '', store: '' },
+          syncTokens: { admin: '', hr: '', gate: '', store: '' },
+          idleMinutes: cfg.SECURITY.defaultIdleMinutes,
+          vaults: JSON.parse(JSON.stringify(cfg.VAULT_SCHEMA))
+        });
+        c.endpoints = c.endpoints || {};
+        c.endpoints.admin = url;
+        var sr = storage.set(cfg.STORAGE_KEYS.config, c);
+        if (!sr.ok) { $('connect-err').textContent = sr.error || 'Could not save URL.'; return; }
+        showLoginView();
+      });
+
+      async function attemptLogin() {
+        if (busy) return;
+        var uname = $('login-user').value.trim();
+        if (!uname) { $('login-err').textContent = 'Enter your username first.'; return; }
+        if (!schema.isValidPin6(pinBuf)) { $('login-err').textContent = 'Enter all 6 digits of your PIN.'; return; }
+
+        busy = true;
+        $('btn-login-submit').disabled = true;
+        $('login-err').textContent = 'Verifying…';
+        try {
+          var ep = getAdminEndpoint();
+          if (ep && navigator.onLine) {
+            var srv = await sync.postJSON(ep, { action: 'login', username: uname, pin6: pinBuf }, { target: 'admin' });
+            if (srv && srv.ok && srv.user) {
+              var now = Date.now();
+              var nextSess = {
+                username: srv.user.username,
+                displayName: srv.user.displayName || srv.user.username,
+                role: srv.user.role,
+                viewMode: window.BHLS.auth.getDefaultViewMode(srv.user.role),
+                serverToken: srv.serverToken || '',
+                authMode: 'server',
+                loginAt: now,
+                lastActive: now,
+                idleMinutes: Number(srv.idleMinutes || cfg.SECURITY.defaultIdleMinutes)
+              };
+              storage.set(cfg.STORAGE_KEYS.session, nextSess);
+              // Hydrate non-secret policy & department endpoints on multi-device logins (D-02)
+              try {
+                var pol = await sync.getJSON(ep, { action: 'getPolicy' }, { target: 'admin' });
+                if (pol && pol.ok) {
+                  var curCfg = storage.get(cfg.STORAGE_KEYS.config, {
+                    endpoints: { admin: ep, hr: '', gate: '', store: '' },
+                    syncTokens: { admin: '', hr: '', gate: '', store: '' },
+                    idleMinutes: cfg.SECURITY.defaultIdleMinutes,
+                    vaults: JSON.parse(JSON.stringify(cfg.VAULT_SCHEMA))
+                  });
+                  curCfg.endpoints = Object.assign({ admin: ep, hr: '', gate: '', store: '' }, curCfg.endpoints || {});
+                  if (pol.endpoints && typeof pol.endpoints === 'object') {
+                    ['hr', 'gate', 'store'].forEach(function (rk) {
+                      if (pol.endpoints[rk] && /^https:\/\/[^\s]+$/i.test(pol.endpoints[rk])) {
+                        curCfg.endpoints[rk] = pol.endpoints[rk];
+                      }
+                    });
+                  }
+                  if (pol.vaults && typeof pol.vaults === 'object' && Object.keys(pol.vaults).length) {
+                    curCfg.vaults = pol.vaults;
+                  }
+                  if (pol.idleMinutes) {
+                    curCfg.idleMinutes = Number(pol.idleMinutes);
+                    nextSess.idleMinutes = curCfg.idleMinutes;
+                    storage.set(cfg.STORAGE_KEYS.session, nextSess);
+                  }
+                  storage.set(cfg.STORAGE_KEYS.config, curCfg);
+                }
+              } catch (ePol) {}
+              redirectForRole(srv.user.role);
+              return;
+            }
+            if (srv && !srv.offline && !srv.unconfigured) {
+              $('login-err').textContent = srv.error || 'Invalid username or 6-digit PIN.';
+              pinBuf = ''; renderDots();
+              return;
+            }
+          }
+
+          var res = await auth.verifyLocalLogin(uname, pinBuf);
+          if (res.ok) {
+            redirectForRole(res.session.role);
+            return;
+          }
+          $('login-err').textContent = res.error || 'Invalid username or 6-digit PIN.';
+          pinBuf = ''; renderDots();
+        } catch (err) {
+          $('login-err').textContent = String((err && err.message) || err);
+          pinBuf = ''; renderDots();
+        } finally {
+          busy = false;
+          $('btn-login-submit').disabled = false;
+        }
+      }
+
+      // First-run setup handler
+      $('sec-setup').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        $('setup-err').textContent = '';
+        var u = $('setup-user').value.trim();
+        var n = $('setup-name').value.trim();
+        var p1 = $('setup-pin').value.trim();
+        var p2 = $('setup-pin2').value.trim();
+        if (p1 !== p2) { $('setup-err').textContent = 'PINs do not match.'; return; }
+        if (!schema.isValidPin6(p1)) { $('setup-err').textContent = 'PIN must be strictly 6 digits (0-9).'; return; }
+        try {
+          var res = await auth.setupInitialAdmin(u, p1, n || 'Admin');
+          if (!res.ok) { $('setup-err').textContent = res.error; return; }
+          var login = await auth.verifyLocalLogin(u, p1);
+          if (login.ok) redirectForRole('admin');
+          else showLoginView();
+        } catch (err) {
+          $('setup-err').textContent = String((err && err.message) || err);
+        }
+      });
+
+      // Clear stale error immediately when operator edits username
+      $('login-user').addEventListener('input', function () {
+        if ($('login-err').textContent) $('login-err').textContent = '';
+      });
+
+      // Standard login handlers
+      $('sec-login').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!schema.isValidPin6(pinBuf)) {
+          $('login-err').textContent = 'Enter all 6 digits of your PIN using the keypad.';
+          return;
+        }
+        attemptLogin();
+      });
+      document.querySelectorAll('#keypad .key-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var k = btn.getAttribute('data-k');
+          if ($('login-err').textContent) $('login-err').textContent = '';
+          if (k === 'C') pinBuf = '';
+          else if (k === 'B') pinBuf = pinBuf.slice(0, -1);
+          else if (pinBuf.length < 6) pinBuf += k;
+          renderDots();
+          if (pinBuf.length === 6 && $('login-user').value.trim()) attemptLogin();
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if ($('sec-login').classList.contains('hidden')) return;
+        if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+        if (/^[0-9]$/.test(e.key) && pinBuf.length < 6) {
+          pinBuf += e.key; renderDots();
+          if (pinBuf.length === 6 && $('login-user').value.trim()) attemptLogin();
+        } else if (e.key === 'Backspace') {
+          pinBuf = pinBuf.slice(0, -1); renderDots();
+        } else if (e.key === 'Enter' && pinBuf.length === 6) {
+          attemptLogin();
+        }
+      });
+
+      // Check existing session — show resume screen cleanly WITHOUT overlapping login form
+      var sess = auth.getSession();
+      if (sess && !window.BHLS.auth.isSessionExpired(sess)) {
+        $('sec-login').classList.add('hidden');
+        $('sec-setup').classList.add('hidden');
+        $('sec-resume').classList.remove('hidden');
+        $('resume-info').textContent = 'Signed in as ' + sess.username + ' (' + (cfg.ROLE_LABELS[sess.role] || sess.role) + ').';
+        $('btn-resume-go').href = cfg.PORTAL_ROUTES[sess.role] || './admin.html';
+        $('btn-resume-lock').addEventListener('click', async function () {
+          await auth.logoutServer(sync);
+          $('sec-resume').classList.add('hidden');
+          if (auth.needsFirstRunSetup()) showSetupView(); else showLoginView();
+        });
+      } else if (getAdminEndpoint()) {
+        // Device already connected to Admin Server — go straight to login
+        showLoginView();
+      } else if (auth.needsFirstRunSetup()) {
+        showSetupView();
+      } else {
+        showLoginView();
+      }
+    })();
+  </script>
+</body>
+</html>

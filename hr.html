@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#003B47" />
+  <title>BALSONS v2027 — HR Manager Portal</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <script src="./js/core/pwa.js"></script>
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/app.css" />
+  <link rel="stylesheet" href="./css/print.css" />
+  <style>
+    .subtabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 6px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--r-md); }
+    .subtab { border: 0; background: transparent; padding: 7px 12px; border-radius: var(--r-sm); font-family: inherit; font-size: 12px; font-weight: 700; color: var(--text-muted); cursor: pointer; }
+    .subtab.active { background: var(--bhls-teal); color: #fff; }
+    .inline-num { width: 88px; padding: 5px 6px; text-align: right; font-family: var(--font-mono); font-size: 11.5px; }
+    .dadv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; }
+    .doc-box { border: 1px solid var(--border); border-radius: var(--r-md); padding: 10px; background: var(--surface-alt); display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 680px) { .bottom-nav { display: block; } .app-shell { padding-bottom: calc(var(--bnav-h) + 18px); } }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./hr.html">
+          <img src="./assets/logo.png" alt="BALSONS Heavy Lift &amp; Shift" />
+          <div class="brand-text">
+            <h1>HR Manager Portal</h1>
+            <p>JTRWF Project &bull; Monthly &bull; Daily Wages &bull; Contract</p>
+          </div>
+        </a>
+        <div class="topbar-meta">
+          <a class="btn btn-sm hidden" id="hdr-back-admin" href="./admin.html">&larr; Admin</a>
+          <span class="badge b-teal" id="hdr-user">hr</span>
+          <span class="badge b-gray mono" id="hdr-idle">Auto-lock 15:00</span>
+          <button type="button" class="btn btn-sm" id="btn-sync-hr">Sync HR</button>
+          <button type="button" class="btn btn-sm btn-danger" id="btn-lock">Lock</button>
+        </div>
+      </div>
+
+      <nav class="nav-bar" aria-label="HR navigation">
+        <div class="nav-inner">
+          <button type="button" class="nav-tab active" data-hr-tab="dashboard">Dashboard</button>
+          <button type="button" class="nav-tab" data-hr-tab="registrations">Registrations <span class="badge b-warn hidden" id="badge-pend-reg">0</span></button>
+          <button type="button" class="nav-tab" data-hr-tab="directory">Directory</button>
+          <button type="button" class="nav-tab" data-hr-tab="attendance">Attendance</button>
+          <button type="button" class="nav-tab" data-hr-tab="payroll">Payroll &amp; Billing</button>
+          <button type="button" class="nav-tab" data-hr-tab="leaves">Leaves &amp; Certs</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- TAB 1: DASHBOARD -->
+      <section class="hr-tab" id="tab-dashboard" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="grid-4">
+          <div class="kpi ok"><div class="lbl">Active Workforce</div><div class="val" id="kpi-hr-total">0</div><div class="sub" id="kpi-hr-split">0 M · 0 D · 0 C</div></div>
+          <div class="kpi"><div class="lbl">Pending Registrations</div><div class="val" id="kpi-hr-reg">0</div><div class="sub">From 10-language form</div></div>
+          <div class="kpi warn"><div class="lbl">Compliance Alerts ≤30d</div><div class="val" id="kpi-hr-exp">0</div><div class="sub">Medical / Police / Cert / ID</div></div>
+          <div class="kpi bad"><div class="lbl">Store Exit Holds</div><div class="val" id="kpi-hr-holds">0</div><div class="sub">HOLD_EXIT active tool loans</div></div>
+        </div>
+        <div class="card">
+          <h2>Quick Actions &amp; Cross-Portal Bridge</h2>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-open-add-emp">+ Add Employee</button>
+            <button type="button" class="btn btn-dark" id="btn-pub-gate">Publish Sanitized Roster &rarr; Gate</button>
+            <button type="button" class="btn" id="btn-print-all-ids">Print All Active ID Cards</button>
+            <button type="button" class="btn" id="btn-hr-export-csv">Export Directory CSV</button>
+            <button type="button" class="btn" id="btn-hr-backup">Backup HR JSON</button>
+            <a class="btn" href="./hr-register.html" target="_blank" rel="noopener noreferrer">Open Self-Registration Form</a>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Expiry &amp; Exit-Clearance Alerts</h2>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Emp ID</th><th>Name</th><th>Alert</th><th>Due Date</th><th>Status</th></tr></thead>
+              <tbody id="hr-alerts-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: REGISTRATIONS INBOX -->
+      <section class="hr-tab hidden" id="tab-registrations" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <h2>Shareable 10-Language Self-Registration Link</h2>
+          <div class="grid-3" style="align-items:end;">
+            <div class="fg"><label for="share-lang">Default Language</label><select id="share-lang"></select></div>
+            <div class="fg"><label for="share-url">Shareable URL</label><input type="text" id="share-url" readonly class="mono" /></div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="btn-copy-reg-url">Copy Link</button>
+              <button type="button" class="btn" id="btn-pull-regs">Pull From HR Server</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Pending Registrations Inbox</h2>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Ref ID</th><th>Applicant</th><th>Trade / Dept</th><th>Docs</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="reg-inbox-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: EMPLOYEE DIRECTORY -->
+      <section class="hr-tab hidden" id="tab-directory" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <h2 style="margin:0;">Editable Employee Directory</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-dir-add">+ Add Employee</button>
+          </div>
+          <div class="grid-3" style="margin-bottom:10px;">
+            <input type="search" id="dir-search" placeholder="Search ID, name, role, contractor, WO…" />
+            <select id="dir-cat">
+              <option value="ALL">All Categories</option>
+              <option value="Monthly Basis">Monthly Basis (M)</option>
+              <option value="Daily Wages Basis">Daily Wages Basis (D)</option>
+              <option value="Contract Employee">Contract Employee (C)</option>
+            </select>
+            <select id="dir-status">
+              <option value="ALL">All Status</option>
+              <option value="ACTIVE">ACTIVE</option>
+              <option value="ON_HOLD">ON_HOLD</option>
+              <option value="EXITED">EXITED</option>
+            </select>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Emp ID</th><th>Name / Trade</th><th>Category</th><th>Compliance</th><th>Status / Hold</th><th>Actions</th></tr></thead>
+              <tbody id="dir-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: ATTENDANCE & OT -->
+      <section class="hr-tab hidden" id="tab-attendance" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <div class="grid-3" style="align-items:end;margin-bottom:10px;">
+            <div class="fg"><label for="att-date">Attendance Date</label><input type="date" id="att-date" /></div>
+            <div class="fg"><label for="att-cat">Category Filter</label>
+              <select id="att-cat">
+                <option value="ALL">All Categories</option>
+                <option value="Monthly Basis">Monthly Basis</option>
+                <option value="Daily Wages Basis">Daily Wages Basis</option>
+                <option value="Contract Employee">Contract Employee</option>
+              </select>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm btn-primary" id="btn-att-all-p">Mark All Present</button>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Emp ID</th><th>Name</th><th>Category</th><th>Status</th><th>OT Hours</th></tr></thead>
+              <tbody id="att-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: PAYROLL & BILLING (3 DEDICATED TABS: MONTHLY, DAILY, CONTRACT) -->
+      <section class="hr-tab hidden" id="tab-payroll" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="btn-row">
+              <div class="fg"><label for="pay-month">Payroll Month</label><input type="month" id="pay-month" style="width:165px;" /></div>
+              <label style="display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700;margin-top:16px;">
+                <input type="checkbox" id="chk-epf-cap" style="width:auto;" checked /> EPF Cap ₹15,000
+              </label>
+            </div>
+            <div class="btn-row">
+              <span class="badge b-ok" id="pay-lock-badge">UNLOCKED</span>
+              <button type="button" class="btn btn-dark btn-sm" id="btn-toggle-pay-lock">Lock Month</button>
+              <button type="button" class="btn btn-sm" id="btn-neft-csv">Export NEFT CSV</button>
+            </div>
+          </div>
+
+          <div class="subtabs" role="tablist">
+            <button type="button" class="subtab active" data-pay-sub="monthly">1. Monthly Basis</button>
+            <button type="button" class="subtab" data-pay-sub="daily">2. Daily Wages Basis</button>
+            <button type="button" class="subtab" data-pay-sub="contract">3. Contract Employee</button>
+          </div>
+
+          <div id="pay-sub-monthly">
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Emp ID</th><th>Name</th><th>Gross</th><th>EPF</th><th>ESI</th><th>PT</th><th>Adv / TDS</th><th>Net Payable</th><th>Slip</th></tr></thead>
+                <tbody id="pay-monthly-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="pay-sub-daily" class="hidden">
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Emp ID</th><th>Name</th><th>Days</th><th>Gross+Bata</th><th>D1–D31 Adv</th><th>Opening</th><th>Paid (Edit)</th><th>Closing</th><th>Actions</th></tr></thead>
+                <tbody id="pay-daily-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="pay-sub-contract" class="hidden">
+            <div class="callout" style="margin-bottom:10px;">
+              <strong>Contract Employee Billing Engine:</strong> Dedicated workspace — edit Contract Rate, TDS, Advance, and Paid amounts inline.
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Emp ID</th><th>Name / Contractor / WO</th><th>Days</th><th>Rate (Edit)</th><th>Gross</th><th>Adv (Edit)</th><th>TDS (Edit)</th><th>Paid (Edit)</th><th>Balance</th><th>Slip</th></tr></thead>
+                <tbody id="pay-contract-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: LEAVES & SAFETY CERTS -->
+      <section class="hr-tab hidden" id="tab-leaves" style="display:flex;flex-direction:column;gap:14px;">
+        <form class="card" id="form-leave" style="display:flex;flex-direction:column;gap:10px;">
+          <h2>Log Leave Request</h2>
+          <div class="grid-4">
+            <div class="fg"><label for="lv-emp">Employee</label><select id="lv-emp" required></select></div>
+            <div class="fg"><label for="lv-from">From</label><input type="date" id="lv-from" required /></div>
+            <div class="fg"><label for="lv-to">To</label><input type="date" id="lv-to" required /></div>
+            <div class="fg"><label for="lv-type">Type</label><select id="lv-type"><option>Casual</option><option>Sick</option><option>Earned</option><option>Emergency</option></select></div>
+          </div>
+          <div class="fg"><label for="lv-reason">Reason</label><input id="lv-reason" placeholder="Optional reason" /></div>
+          <div><button type="submit" class="btn btn-primary btn-sm">Log Leave</button></div>
+        </form>
+        <div class="card">
+          <h2>Leave Requests</h2>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Emp ID</th><th>Dates</th><th>Type</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="lv-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Safety, Police, Medical &amp; ID Expiry Tracker</h2>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Emp ID</th><th>Name</th><th>Safety Cert</th><th>Police Exp</th><th>Medical Exp</th><th>ID Exp</th></tr></thead>
+              <tbody id="certs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      BALSONS Heavy Lift &amp; Shift (BHLS) &bull; HR Manager Portal v2027 &bull; <a href="./docs/user-manual/index.html">User Manual (EN/HI)</a>
+    </footer>
+
+    <nav class="bottom-nav" aria-label="Mobile HR nav">
+      <div class="bottom-nav-inner">
+        <button type="button" class="bnav-btn active" data-hr-tab="dashboard"><span>Home</span></button>
+        <button type="button" class="bnav-btn" data-hr-tab="registrations"><span>Inbox</span></button>
+        <button type="button" class="bnav-btn" data-hr-tab="directory"><span>Dir</span></button>
+        <button type="button" class="bnav-btn" data-hr-tab="attendance"><span>Att</span></button>
+        <button type="button" class="bnav-btn" data-hr-tab="payroll"><span>Pay</span></button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MODAL: ADD / EDIT EMPLOYEE -->
+  <div class="modal-backdrop hidden" id="modal-emp">
+    <form class="modal" id="form-emp" style="max-width:740px;">
+      <div class="modal-hd"><h3 id="emp-modal-title">Add Employee</h3><button type="button" class="modal-close" data-close="modal-emp">&times;</button></div>
+      <div class="modal-bd">
+        <input type="hidden" id="emp-edit-id" />
+        <div class="grid-3">
+          <div class="fg"><label for="emp-cat">Category *</label><select id="emp-cat"><option>Monthly Basis</option><option>Daily Wages Basis</option><option>Contract Employee</option></select></div>
+          <div class="fg"><label for="emp-name">Full Name *</label><input id="emp-name" required /></div>
+          <div class="fg"><label for="emp-status">Status</label><select id="emp-status"><option value="ACTIVE">ACTIVE</option><option value="ON_HOLD">ON_HOLD</option><option value="EXITED">EXITED</option></select></div>
+          <div class="fg"><label for="emp-role">Role / Trade *</label><input id="emp-role" required /></div>
+          <div class="fg"><label for="emp-dept">Department</label><select id="emp-dept"></select></div>
+          <div class="fg"><label for="emp-site">Site</label><input id="emp-site" value="JTRWF Project" /></div>
+          <div class="fg"><label for="emp-phone">Phone</label><input id="emp-phone" /></div>
+          <div class="fg"><label for="emp-blood">Blood Group</label><input id="emp-blood" placeholder="e.g. O+" /></div>
+          <div class="fg"><label for="emp-doj">Joining Date</label><input id="emp-doj" type="date" /></div>
+        </div>
+        <div class="grid-2" id="emp-contract-wrap">
+          <div class="fg"><label for="emp-contractor">Contractor Name</label><input id="emp-contractor" /></div>
+          <div class="fg"><label for="emp-wo">Work Order (WO)</label><input id="emp-wo" /></div>
+        </div>
+        <div class="callout" style="font-weight:700;">Compensation (INR)</div>
+        <div class="grid-4">
+          <div class="fg"><label for="emp-basic">Basic</label><input id="emp-basic" type="number" min="0" /></div>
+          <div class="fg"><label for="emp-da">DA</label><input id="emp-da" type="number" min="0" /></div>
+          <div class="fg"><label for="emp-hra">HRA</label><input id="emp-hra" type="number" min="0" /></div>
+          <div class="fg"><label for="emp-allow">Allowance</label><input id="emp-allow" type="number" min="0" /></div>
+          <div class="fg"><label for="emp-daily-rate">Daily Rate</label><input id="emp-daily-rate" type="number" min="0" /></div>
+          <div class="fg"><label for="emp-bata">Daily Bata</label><input id="emp-bata" type="number" min="0" /></div>
+          <div class="fg"><label for="emp-contract-rate">Contract Rate</label><input id="emp-contract-rate" type="number" min="0" /></div>
+          <div class="fg"><label for="emp-adv">Advance / TDS</label><input id="emp-adv" type="number" min="0" placeholder="Advance" /></div>
+        </div>
+        <div class="grid-3">
+          <div class="fg"><label for="emp-bank-name">Bank Name</label><input id="emp-bank-name" /></div>
+          <div class="fg"><label for="emp-bank-acc">Bank Account</label><input id="emp-bank-acc" /></div>
+          <div class="fg"><label for="emp-ifsc">IFSC</label><input id="emp-ifsc" style="text-transform:uppercase;" /></div>
+          <div class="fg"><label for="emp-cert-due">Safety Cert Due</label><input id="emp-cert-due" type="date" /></div>
+          <div class="fg"><label for="emp-id-exp">ID Pass Expiry</label><input id="emp-id-exp" type="date" /></div>
+          <div class="fg"><label for="emp-tds">TDS (INR)</label><input id="emp-tds" type="number" min="0" /></div>
+        </div>
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button type="button" class="btn" data-close="modal-emp">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Employee</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL: REVIEW REGISTRATION -->
+  <div class="modal-backdrop hidden" id="modal-reg">
+    <div class="modal" style="max-width:680px;">
+      <div class="modal-hd"><h3 id="rev-title">Review Registration</h3><button type="button" class="modal-close" data-close="modal-reg">&times;</button></div>
+      <div class="modal-bd" id="rev-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: 6-SLOT DOCUMENT VAULT & COMPLIANCE -->
+  <div class="modal-backdrop hidden" id="modal-docs">
+    <div class="modal" style="max-width:740px;">
+      <div class="modal-hd"><h3 id="docs-title">Employee Document Vault (6 Slots)</h3><button type="button" class="modal-close" data-close="modal-docs">&times;</button></div>
+      <div class="modal-bd">
+        <div class="grid-2">
+          <div class="doc-box">
+            <strong>Police Verification</strong>
+            <select id="doc-pol-status"><option>Pending</option><option>Verified</option><option>Expired</option></select>
+            <input id="doc-pol-ref" placeholder="Ref / Certificate No" />
+            <input id="doc-pol-exp" type="date" />
+          </div>
+          <div class="doc-box">
+            <strong>Medical Fitness</strong>
+            <select id="doc-med-status"><option>Pending</option><option>Fit</option><option>Expired</option></select>
+            <input id="doc-med-clinic" placeholder="Clinic / Doctor" />
+            <input id="doc-med-exp" type="date" />
+          </div>
+        </div>
+        <div class="grid-3" id="docs-slots-grid"></div>
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-dark" id="btn-docs-sync">Sync Docs &rarr; Drive Vault</button>
+          <button type="button" class="btn btn-primary" id="btn-docs-save">Save Compliance &amp; Docs</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: D1-D31 DAILY CASH ADVANCE -->
+  <div class="modal-backdrop hidden" id="modal-dadv">
+    <div class="modal" style="max-width:640px;">
+      <div class="modal-hd"><h3 id="dadv-title">Daily Cash Advance (D1–D31)</h3><button type="button" class="modal-close" data-close="modal-dadv">&times;</button></div>
+      <div class="modal-bd">
+        <div class="dadv-grid" id="dadv-grid"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>Total: <span class="mono" id="dadv-total">₹0</span></strong>
+          <button type="button" class="btn btn-primary" id="btn-dadv-save">Save D1–D31 Advances</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SITE TRANSFER -->
+  <div class="modal-backdrop hidden" id="modal-xfer">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-hd"><h3 id="xfer-title">Transfer Employee Site</h3><button type="button" class="modal-close" data-close="modal-xfer">&times;</button></div>
+      <div class="modal-bd">
+        <div class="fg"><label for="xfer-to">New Site *</label><input id="xfer-to" placeholder="e.g. Pune Plant" /></div>
+        <div class="fg"><label for="xfer-date">Transfer Date</label><input id="xfer-date" type="date" /></div>
+        <div class="fg"><label for="xfer-note">Remarks</label><input id="xfer-note" /></div>
+        <button type="button" class="btn btn-primary" id="btn-xfer-save">Confirm Transfer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="print-surface"></div>
+
+  <script src="./vendor/qrcode.min.js"></script>
+  <script src="./js/core/config.js"></script>
+  <script src="./js/core/schema.js"></script>
+  <script src="./js/core/storage.js"></script>
+  <script src="./js/core/idgen.js"></script>
+  <script src="./js/core/csv.js"></script>
+  <script src="./js/core/auth.js"></script>
+  <script src="./js/core/sync.js"></script>
+  <script src="./js/core/qr.js"></script>
+  <script src="./js/core/vault.js"></script>
+  <script src="./js/modules/bridge.js"></script>
+  <script src="./js/modules/hr-i18n.js"></script>
+  <script src="./js/modules/hr.js"></script>
+</body>
+</html>

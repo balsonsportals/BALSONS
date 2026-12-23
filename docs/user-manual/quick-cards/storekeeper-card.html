@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BALSONS v2027 — Storekeeper Pocket Card (EN / हिन्दी)</title>
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; background: #f1f5f9; padding: 16px; }
+    .card { max-width: 720px; margin: 0 auto; background: #fff; border: 3px solid #003B47; border-radius: 12px; overflow: hidden; }
+    .hd { background: #003B47; color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .hd img { height: 34px; background: #fff; border-radius: 4px; padding: 2px; }
+    .bd { padding: 16px 18px; display: grid; gap: 10px; }
+    .row { border: 1.5px solid #cbd5e1; border-left: 6px solid #0396AF; border-radius: 8px; padding: 10px 12px; }
+    .row.warn { border-left-color: #b91c1c; background: #fef2f2; }
+    .en { font-weight: 800; font-size: 13.5px; color: #003B47; }
+    .hi { font-size: 13px; color: #334155; margin-top: 3px; }
+    .ft { background: #ECFAFC; padding: 10px 18px; font-size: 11.5px; display: flex; justify-content: space-between; border-top: 1px solid #cbd5e1; }
+    @media print { body { background: #fff; padding: 0; } .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="hd">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="../../../assets/logo.png" alt="BALSONS" />
+        <div>
+          <div style="font-size:17px;font-weight:900;">STOREKEEPER — POCKET GUIDE</div>
+          <div style="font-size:13px;color:#b8ecf4;">स्टोरकीपर — त्वरित मार्गदर्शिका (BALSONS v2027)</div>
+        </div>
+      </div>
+      <button class="no-print" onclick="window.print()" style="background:#0396AF;color:#fff;border:0;padding:8px 12px;border-radius:6px;font-weight:700;cursor:pointer;">Print / PDF</button>
+    </div>
+    <div class="bd">
+      <div class="row">
+        <div class="en">1. Modes — STOREKEEPER / PROCUREMENT / ADMIN</div>
+        <div class="hi">सामान्य काम STOREKEEPER मोड में करें। रेट तुलना के लिए PROCUREMENT और डिलीट/रीसेट के लिए 6-अंकीय ADMIN PIN।</div>
+      </div>
+      <div class="row">
+        <div class="en">2. Edit 261 SKUs &amp; Resolve TBD Qty (HF-010 / HF-079)</div>
+        <div class="hi">Catalog &amp; QR टैब में मात्रा सीधे बदलें या Edit दबाएं। पीले "TBD" आइटम की वास्तविक गिनती दर्ज करें।</div>
+      </div>
+      <div class="row">
+        <div class="en">3. Issue Tool with HR Emp ID + Signature Pad</div>
+        <div class="hi">टूल देते समय कर्मचारी ID चुनें, हस्ताक्षर लें। बाहर ले जाने वाले टूल के लिए "Publish Gate Pass" टिक करें।</div>
+      </div>
+      <div class="row warn">
+        <div class="en">4. SAFETY LOCK: Expired TPI / Cal or EXITED Worker</div>
+        <div class="hi">यदि TPI/Calibration समाप्त है या कर्मचारी EXITED है, तो सिस्टम टूल जारी करना रोक देगा।</div>
+      </div>
+      <div class="row">
+        <div class="en">5. Return Tool → Clears HR HOLD_EXIT Automatically</div>
+        <div class="hi">टूल वापस मिलने पर "Return" दबाएं। इससे HR में कर्मचारी का HOLD_EXIT अपने आप हट जाएगा।</div>
+      </div>
+      <div class="row">
+        <div class="en">6. Rental 70% Rule &amp; GST 18% RFQ</div>
+        <div class="hi">किराया खरीद मूल्य का 70% होने पर "BUY_NOW" दिखेगा। Vendor A/B/C रेट भरकर GST 18% RFQ PDF प्रिंट करें।</div>
+      </div>
+      <div class="row">
+        <div class="en">7. HSE Gaps → Promote to Catalog (SP-xxx)</div>
+        <div class="hi">सुरक्षा कमी को "Promote to Catalog" दबाकर सीधे स्टोर सूची में जोड़ें।</div>
+      </div>
+    </div>
+    <div class="ft">
+      <span><strong>Sync:</strong> Click Sync daily to merge changes</span>
+      <span>BHLS &bull; JTRWF Project &bull; Laminated Pocket Card 2/3</span>
+    </div>
+  </div>
+</body>
+</html>

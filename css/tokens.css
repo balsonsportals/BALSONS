@@ -1,0 +1,63 @@
+/* BALSONS Enterprise Command Portal v2027 — Design Tokens (Phase 0)
+ * Zero external font/CDN dependencies required; falls back cleanly offline.
+ */
+:root {
+  /* Brand Palette (Preserved from BHLS / JTRWF v3.0) */
+  --bhls-teal: #003B47;
+  --bhls-teal-deep: #002932;
+  --bhls-teal-mid: #005060;
+  --bhls-cyan: #0396AF;
+  --bhls-cyan-hover: #027d92;
+  --bhls-aqua: #ECFAFC;
+  --bhls-aqua-border: #b8e6ee;
+  --bhls-crimson: #E74445;
+
+  /* Neutrals */
+  --bg: #f1f6f8;
+  --surface: #ffffff;
+  --surface-alt: #f7fafb;
+  --border: #d5e2e6;
+  --border-strong: #b6cbd1;
+  --text: #0f252b;
+  --text-muted: #4d6770;
+  --text-subtle: #6e868e;
+
+  /* Semantic Status */
+  --ok-bg: #dcfce7;
+  --ok-fg: #166534;
+  --ok-bd: #86efac;
+  --warn-bg: #fef3c7;
+  --warn-fg: #92400e;
+  --warn-bd: #fcd34d;
+  --bad-bg: #fee2e2;
+  --bad-fg: #991b1b;
+  --bad-bd: #fca5a5;
+  --info-bg: #e0f2fe;
+  --info-fg: #075985;
+  --info-bd: #7dd3fc;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radii & Shadows */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+  --sh-sm: 0 1px 3px rgba(0, 59, 71, 0.08);
+  --sh-md: 0 6px 18px rgba(0, 59, 71, 0.12);
+  --sh-lg: 0 16px 40px rgba(0, 59, 71, 0.22);
+
+  /* Spacing & Layout */
+  --max-w: 1440px;
+  --dock-h: 58px;
+  --bnav-h: 62px;
+
+  /* Z-Index Scale */
+  --z-nav: 30;
+  --z-bnav: 40;
+  --z-dock: 50;
+  --z-modal: 80;
+  --z-toast: 100;
+}
